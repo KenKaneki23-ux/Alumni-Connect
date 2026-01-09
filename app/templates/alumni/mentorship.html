@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Mentorship Management - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/alumni_dashboard.css') }}">
+<style>
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .filter-tab {
+        padding: 12px 24px;
+        background: none;
+        border: none;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #6c757d;
+        transition: all 0.2s;
+    }
+
+    .filter-tab:hover {
+        color: #0062cc;
+    }
+
+    .filter-tab.active {
+        color: #0062cc;
+        border-bottom-color: #0062cc;
+    }
+
+    .filter-tab .count {
+        background: #e9ecef;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        margin-left: 6px;
+    }
+
+    .filter-tab.active .count {
+        background: #0062cc;
+        color: white;
+    }
+
+    .mentorship-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .mentorship-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: box-shadow 0.2s;
+    }
+
+    .mentorship-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .student-section {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex: 1;
+    }
+
+    .request-details {
+        flex: 1;
+    }
+
+    .request-details h4 {
+        margin: 0 0 5px 0;
+        font-size: 1.1rem;
+        color: #212529;
+    }
+
+    .request-meta {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .request-message {
+        color: #495057;
+        font-size: 0.95rem;
+        font-style: italic;
+        margin-top: 8px;
+        padding: 10px;
+        background: #f8f9fa;
+        border-left: 3px solid #0062cc;
+        border-radius: 4px;
+    }
+
+    .request-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-accepted {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-declined {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .request-time {
+        color: #6c757d;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.3;
+    }
+
+    .empty-state h3 {
+        margin-bottom: 10px;
+        color: #495057;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <header class="welcome-header">
+        <div class="header-text">
+            <h1>Mentorship Management</h1>
+            <p>Manage your mentorship requests and current mentees</p>
+        </div>
+    </header>
+
+    
+    <div class="filter-tabs">
+        <button class="filter-tab {% if status_filter == 'all' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.mentorship', status='all') }}'">
+            All Requests <span class="count">{{ pending_count + accepted_count + declined_count }}</span>
+        </button>
+        <button class="filter-tab {% if status_filter == 'pending' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.mentorship', status='pending') }}'">
+            Pending <span class="count">{{ pending_count }}</span>
+        </button>
+        <button class="filter-tab {% if status_filter == 'accepted' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.mentorship', status='accepted') }}'">
+            Accepted <span class="count">{{ accepted_count }}</span>
+        </button>
+        <button class="filter-tab {% if status_filter == 'declined' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.mentorship', status='declined') }}'">
+            Declined <span class="count">{{ declined_count }}</span>
+        </button>
+    </div>
+
+    
+    <div class="mentorship-list">
+        {% if requests %}
+        {% for request in requests %}
+        <div class="mentorship-card">
+            <div class="student-section">
+                <div class="avatar-sm" style="background: #f3e5f5; color: #7b1fa2;">
+                    {{ request.student.full_name[0].upper() }}{{ request.student.full_name.split()[1][0].upper() if
+                    request.student.full_name.split()|length > 1 else '' }}
+                </div>
+                <div class="request-details">
+                    <h4>{{ request.student.full_name }}</h4>
+                    <p class="request-meta">
+                        {{ request.student.department or 'Student' }} '{{ request.student.academic_year or '24' }}
+                        {% if request.student.email %}
+                        &bull; {{ request.student.email }}
+                        {% endif %}
+                    </p>
+                    {% if request.message %}
+                    <div class="request-message">
+                        "{{ request.message }}"
+                    </div>
+                    {% endif %}
+                    <p class="request-time">
+                        <i class="far fa-clock"></i> Requested {{request.created_at.strftime('%b %d, %Y at %I:%M %p')}}
+                        {% if request.responded_at %}
+                        &bull; Responded {{ request.responded_at.strftime('%b %d, %Y') }}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            <div class="request-actions">
+                {% if request.status == 'pending' %}
+                <form method="POST" action="{{ url_for('alumni.accept_mentorship', request_id=request.id) }}"
+                    style="display: inline;">
+                    <button type="submit" class="btn-accept">
+                        <i class="fas fa-check"></i> Accept
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('alumni.decline_mentorship', request_id=request.id) }}"
+                    style="display: inline;">
+                    <button type="submit" class="btn-decline">
+                        <i class="fas fa-times"></i> Decline
+                    </button>
+                </form>
+                <button class="btn-icon-only"
+                    onclick="window.location.href='{{ url_for('messages.compose', to=request.student.id) }}'">
+                    <i class="far fa-comment"></i>
+                </button>
+                {% elif request.status == 'accepted' %}
+                <span class="status-badge status-accepted">
+                    <i class="fas fa-check-circle"></i> Accepted
+                </span>
+                <button class="btn-icon-only"
+                    onclick="window.location.href='{{ url_for('messages.compose', to=request.student.id) }}'">
+                    <i class="far fa-comment"></i>
+                </button>
+                {% elif request.status == 'declined' %}
+                <span class="status-badge status-declined">
+                    <i class="fas fa-times-circle"></i> Declined
+                </span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-friends"></i>
+            <h3>No mentorship requests</h3>
+            <p>
+                {% if status_filter == 'pending' %}
+                You don't have any pending mentorship requests.
+                {% elif status_filter == 'accepted' %}
+                You haven't accepted any mentorship requests yet.
+                {% elif status_filter == 'declined' %}
+                You haven't declined any mentorship requests.
+                {% else %}
+                You haven't received any mentorship requests yet.
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

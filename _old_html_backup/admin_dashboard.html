@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Admin Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect <span class="admin-badge">ADMIN</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="events.html">Manage Events</a></li>
+                <li><a href="opportunities.html">Job Board</a></li>
+                <li><a href="#">Reports</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="admin-avatar">A</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <!-- Welcome Section -->
+        <header class="page-header">
+            <div class="header-content">
+                <h1>Admin Overview</h1>
+                <p>Welcome, Administrator. You have <strong style="color: #d93025;">12 pending requests</strong> requiring attention.</p>
+            </div>
+        </header>
+
+        <!-- Statistics Grid -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>2,450</h3>
+                    <p>Total Members</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning"><i class="fas fa-user-clock"></i></div>
+                <div class="stat-info">
+                    <h3>12</h3>
+                    <p>Pending Verifications</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-user-graduate"></i></div>
+                <div class="stat-info">
+                    <h3>1,800</h3>
+                    <p>Verified Alumni</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red"><i class="fas fa-ban"></i></div>
+                <div class="stat-info">
+                    <h3>5</h3>
+                    <p>Banned Users</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: ACTION REQUIRED (Verification) -->
+        <section class="dashboard-section">
+            <div class="section-header">
+                <h2><i class="fas fa-exclamation-circle" style="color: #d93025;"></i> Pending Verification Requests</h2>
+                <button class="btn-text">View All Requests</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Role / Batch</th>
+                            <th>Proof Document</th>
+                            <th>Date Applied</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Request 1 -->
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm" style="background-color: #e3f2fd; color: #0062cc;">RJ</div>
+                                    <div>
+                                        <span class="name">Rahul Jones</span>
+                                        <span class="id-text">ID: CS-23-404</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-student">Student</span> 2023</td>
+                            <td><a href="#" class="link-proof"><i class="fas fa-paperclip"></i> Degree.pdf</a></td>
+                            <td>Oct 24, 2025</td>
+                            <td class="text-right">
+                                <button class="action-btn btn-reject" title="Reject Request"><i class="fas fa-times"></i></button>
+                                <button class="action-btn btn-approve" title="Verify & Approve"><i class="fas fa-check"></i></button>
+                            </td>
+                        </tr>
+                        <!-- Request 2 -->
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm" style="background-color: #fff3e0; color: #e65100;">DK</div>
+                                    <div>
+                                        <span class="name">David Kim</span>
+                                        <span class="id-text">ID: EE-18-055</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-alumni">Alumni</span> 2018</td>
+                            <td><span class="missing-proof">Missing Document</span></td>
+                            <td>Oct 22, 2025</td>
+                            <td class="text-right">
+                                <button class="action-btn btn-reject" title="Reject Request"><i class="fas fa-times"></i></button>
+                                <button class="action-btn btn-email" title="Request Info"><i class="fas fa-envelope"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DATABASE MANAGEMENT (All Users) -->
+        <section class="dashboard-section">
+            <div class="section-header">
+                <h2><i class="fas fa-database"></i> Member Directory</h2>
+            </div>
+            
+            <!-- Filter Toolbar -->
+            <div class="control-bar">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by Name, Email, or Enrollment ID...">
+                </div>
+                <div class="action-group">
+                    <select class="role-filter">
+                        <option value="">All Roles</option>
+                        <option value="alumni">Alumni</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                    </select>
+                    <select class="status-filter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>User Details</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th class="text-right">Admin Privileges</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <!-- User 1 -->
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm" style="background-color: #e3f2fd; color: #0062cc;">ST</div>
+                                    <div>
+                                        <span class="name">Shrikant Tiwari</span>
+                                        <span class="email">tiwari.s@example.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-alumni">Alumni</span></td>
+                            <td>Computer Science</td>
+                            <td><span class="status-dot active">Active</span></td>
+                            <td class="text-right">
+                                <button class="btn-icon" title="Edit User"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon ban" title="Ban User"><i class="fas fa-ban"></i></button>
+                                <button class="btn-icon delete" title="Delete Permanently"><i class="fas fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+
+                        <!-- User 2 -->
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm" style="background-color: #f3e5f5; color: #7b1fa2;">BS</div>
+                                    <div>
+                                        <span class="name">Bharat Singh</span>
+                                        <span class="email">bharat.r23@uni.edu</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-student">Student</span></td>
+                            <td>Mechanical Eng.</td>
+                            <td><span class="status-dot active">Active</span></td>
+                            <td class="text-right">
+                                <button class="btn-icon" title="Edit User"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon ban" title="Ban User"><i class="fas fa-ban"></i></button>
+                                <button class="btn-icon delete" title="Delete Permanently"><i class="fas fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+
+                        <!-- User 3 -->
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm" style="background-color: #fff3e0; color: #e65100;">PN</div>
+                                    <div>
+                                        <span class="name">Palak Nahariya</span>
+                                        <span class="email">palak.n@oldmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-alumni">Alumni</span></td>
+                            <td>Electrical Eng.</td>
+                            <td><span class="status-dot inactive">Inactive</span></td>
+                            <td class="text-right">
+                                <button class="btn-icon" title="Edit User"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon ban" title="Ban User"><i class="fas fa-ban"></i></button>
+                                <button class="btn-icon delete" title="Delete Permanently"><i class="fas fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+
+                         <!-- User 4 -->
+                         <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm" style="background-color: #e8f5e9; color: #1b5e20;">AG</div>
+                                    <div>
+                                        <span class="name">Dr. Alan Grant</span>
+                                        <span class="email">a.grant@uni.edu</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-faculty">Faculty</span></td>
+                            <td>Paleontology</td>
+                            <td><span class="status-dot active">Active</span></td>
+                            <td class="text-right">
+                                <button class="btn-icon" title="Edit User"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon ban" title="Ban User"><i class="fas fa-ban"></i></button>
+                                <button class="btn-icon delete" title="Delete Permanently"><i class="fas fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <span>Showing 1-4 of 2,450 members</span>
+                <div class="page-controls">
+                    <button disabled>Previous</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>Next</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+
+    
+    <header class="welcome-header">
+        <div class="header-text">
+            <h1>Hello, {{ current_user.full_name.split()[0] }}! 👋</h1>
+            <p>Ready to launch your career? Connect with alumni and find your next opportunity.</p>
+        </div>
+        
+        <div class="profile-strength">
+            <div class="strength-label">
+                <span>Profile Strength</span>
+                <span>{{ current_user.profile_strength }}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ current_user.profile_strength }}%;"></div>
+            </div>
+            <small><a href="{{ url_for('student.profile') }}">Add your resume</a> to reach 100%</small>
+        </div>
+    </header>
+
+    
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-briefcase"></i></div>
+            <div class="stat-data">
+                <h3>{{ active_applications }}</h3>
+                <p>Active Applications</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-user-friends"></i></div>
+            <div class="stat-data">
+                <h3>{{ connected_mentors_count }}</h3>
+                <p>Connected Mentors</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-data">
+                <h3>{{ upcoming_events }}</h3>
+                <p>Upcoming Events</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="dashboard-grid">
+
+        
+        <div class="main-column">
+
+            
+            <section class="content-card">
+                <div class="card-header-row">
+                    <h2>Your Applications</h2>
+                    <a href="{{ url_for('student.jobs') }}" class="link-btn">Find More Jobs</a>
+                </div>
+                <div class="application-list">
+                    {% if recent_jobs %}
+                    {% for job in recent_jobs %}
+                    <div class="app-item">
+                        <div class="company-icon startup"><i class="fas fa-briefcase"></i></div>
+                        <div class="app-info">
+                            <h4>{{ job.title }}</h4>
+                            <span class="company">{{ job.company }}</span>
+                        </div>
+                        <div class="app-status pending">Application Sent</div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p style="text-align: center; color: #6c757d; padding: 20px;">No applications yet. Start applying to
+                        jobs!</p>
+                    {% endif %}
+                </div>
+            </section>
+
+            
+            <section class="content-card">
+                <div class="card-header-row">
+                    <h2>My Mentors</h2>
+                    <a href="{{ url_for('student.mentors') }}" class="link-btn">Find Alumni</a>
+                </div>
+                <div class="mentor-list">
+                    {% if mentors %}
+                    {% for mentor in mentors %}
+                    
+                    <div class="mentor-row">
+                        <div class="mentor-profile">
+                            <div class="avatar-sm" style="background: #e3f2fd; color: #0062cc;">{{
+                                mentor.full_name[0].upper() }}{{ mentor.full_name.split()[1][0].upper() if
+                                mentor.full_name.split()|length > 1 else '' }}</div>
+                            <div>
+                                <h4>{{ mentor.full_name }}</h4>
+                                <p>{{ mentor.position or 'Alumni' }} {% if mentor.company %}@ {{ mentor.company }}{%
+                                    endif %}</p>
+                            </div>
+                        </div>
+                        <button class="btn-message"
+                            onclick="window.location.href='{{ url_for('messages.conversation', user_id=mentor.id) }}'"><i
+                                class="far fa-comment-dots"></i> Message</button>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p style="text-align: center; color: #6c757d; padding: 20px;">No mentors connected yet.</p>
+                    {% endif %}
+                </div>
+
+                
+                {% if suggested_mentors %}
+                <div class="suggestion-box">
+                    <h3>Suggested for you</h3>
+                    {% for alumni in suggested_mentors %}
+                    <div class="mentor-row">
+                        <div class="mentor-profile">
+                            <div class="avatar-sm" style="background: #fff3e0; color: #e65100;">{{
+                                alumni.full_name[0].upper() }}{{ alumni.full_name.split()[1][0].upper() if
+                                alumni.full_name.split()|length > 1 else '' }}</div>
+                            <div>
+                                <h4>{{ alumni.full_name }}</h4>
+                                <p>{{ alumni.position or 'Alumni' }} (Batch '{{ alumni.graduation_year[-2:] }})</p>
+                            </div>
+                        </div>
+                        
+                        <form action="{{ url_for('student.send_connection_request', alumni_id=alumni.id) }}"
+                            method="POST" style="display: inline;">
+                            <button type="submit" class="btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </section>
+
+        </div>
+
+        
+        <aside class="side-column">
+
+            
+            <section class="content-card">
+                <div class="card-header-row">
+                    <h2>My Schedule</h2>
+                </div>
+                <div class="event-mini-list">
+                    {% if events %}
+                    {% for event in events %}
+                    <div class="event-mini">
+                        <div class="date-box">
+                            <span class="d-day">{{ event.date.day }}</span>
+                            <span class="d-month">{{ event.date.strftime('%b').upper() }}</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>{{ event.title }}</h4>
+                            <span class="time">{{ event.date.strftime('%I:%M %p') }} &bull; {{ event.event_type.title()
+                                }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p style="text-align: center; color: #6c757d; padding: 20px;">No upcoming events</p>
+                    {% endif %}
+                </div>
+                <button class="btn-block-outline"
+                    onclick="window.location.href='{{ url_for('student.events') }}'">Browse All Events</button>
+            </section>
+
+            
+            <div class="promo-card">
+                <div class="promo-icon"><i class="fas fa-bell"></i></div>
+                <h3>New Internship Alert!</h3>
+                <p>3 new companies posted internships matching your profile in the last 24 hours.</p>
+                <button class="btn-white" onclick="window.location.href='{{ url_for('student.jobs') }}'">View
+                    Jobs</button>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-container {
+        max-width: 800px;
+        margin: 30px auto;
+    }
+
+    .edit-header {
+        background: white;
+        padding: 30px;
+        border-radius: 12px 12px 0 0;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .edit-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .edit-header p {
+        color: #6c757d;
+        font-size: 15px;
+    }
+
+    .edit-form {
+        background: white;
+        padding: 30px;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-section {
+        margin-bottom: 40px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .form-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #212529;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title i {
+        color: #667eea;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+
+    .form-label .optional {
+        font-weight: 400;
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        font-size: 15px;
+        font-family: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-hint {
+        font-size: 13px;
+        color: #6c757d;
+        margin-top: 6px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 2px solid #e9ecef;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268;
+    }
+
+    .char-counter {
+        font-size: 12px;
+        color: #6c757d;
+        text-align: right;
+        margin-top: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="edit-container">
+        <div class="edit-header">
+            <h1>Edit Your Profile</h1>
+            <p>Complete your profile to increase your visibility and connect with alumni</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('student.profile_update') }}" class="edit-form">
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Basic Information</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Headline <span class="optional">(Optional)</span></label>
+                    <input type="text" name="headline" class="form-input" value="{{ current_user.headline or '' }}"
+                        placeholder="e.g., Computer Science Student | Web Developer" maxlength="120">
+                    <p class="form-hint">A short professional tagline that appears under your name</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Location <span class="optional">(Optional)</span></label>
+                        <input type="text" name="location" class="form-input" value="{{ current_user.location or '' }}"
+                            placeholder="e.g., Mumbai, India">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone <span class="optional">(Optional)</span></label>
+                        <input type="tel" name="phone" class="form-input" value="{{ current_user.phone or '' }}"
+                            placeholder="e.g., +91 9876543210">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">About / Bio <span class="optional">(Optional)</span></label>
+                    <textarea name="bio" class="form-textarea"
+                        placeholder="Tell us about yourself, your interests, goals, and what you're passionate about..."
+                        maxlength="500" id="bioTextarea">{{ current_user.bio or '' }}</textarea>
+                    <p class="char-counter"><span id="bioCount">{{ (current_user.bio or '')|length }}</span>/500
+                        characters</p>
+                </div>
+            </div>
+
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Academic Information</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Department</label>
+                        <input type="text" name="department" class="form-input"
+                            value="{{ current_user.department or '' }}" placeholder="e.g., Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Academic Year</label>
+                        <input type="text" name="academic_year" class="form-input"
+                            value="{{ current_user.academic_year or '' }}" placeholder="e.g., 2024">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Education Details <span class="optional">(Optional)</span></label>
+                    <textarea name="education" class="form-textarea"
+                        placeholder="e.g., Bachelor of Technology in Computer Science, Expected Graduation: 2025"
+                        maxlength="500">{{ current_user.education or '' }}</textarea>
+                    <p class="form-hint">Your degree, institution, and expected graduation date</p>
+                </div>
+            </div>
+
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-code"></i> Skills & Expertise</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Skills <span class="optional">(Optional)</span></label>
+                    <input type="text" name="skills" class="form-input"
+                        value="{{ current_user.skills|join(', ') if current_user.skills else '' }}"
+                        placeholder="Python, JavaScript, Machine Learning, React">
+                    <p class="form-hint">Enter your skills separated by commas</p>
+                </div>
+            </div>
+
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> Projects</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Project Details <span class="optional">(Optional)</span></label>
+                    <textarea name="projects" class="form-textarea" style="min-height: 150px;"
+                        placeholder="Describe your key projects, what you built, technologies used, and impact..."
+                        maxlength="1000">{{ current_user.projects or '' }}</textarea>
+                    <p class="form-hint">Showcase your best work and personal projects</p>
+                </div>
+            </div>
+
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Certifications <span class="optional">(Optional)</span></label>
+                    <input type="text" name="certifications" class="form-input"
+                        value="{{ current_user.certifications|join(', ') if current_user.certifications else '' }}"
+                        placeholder="AWS Certified Developer, Google Cloud Associate">
+                    <p class="form-hint">Enter your certifications separated by commas</p>
+                </div>
+            </div>
+
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-link"></i> Social Links</h2>
+
+                <div class="form-group">
+                    <label class="form-label">GitHub Profile <span class="optional">(Optional)</span></label>
+                    <input type="url" name="github" class="form-input" value="{{ current_user.github or '' }}"
+                        placeholder="https://github.com/yourusername">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">LinkedIn Profile <span class="optional">(Optional)</span></label>
+                    <input type="url" name="linkedin" class="form-input" value="{{ current_user.linkedin or '' }}"
+                        placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Portfolio Website <span class="optional">(Optional)</span></label>
+                    <input type="url" name="portfolio" class="form-input" value="{{ current_user.portfolio or '' }}"
+                        placeholder="https://yourportfolio.com">
+                </div>
+            </div>
+
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a href="{{ url_for('student.profile') }}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    // Character counter for bio
+    const bioTextarea = document.getElementById('bioTextarea');
+    const bioCount = document.getElementById('bioCount');
+
+    if (bioTextarea && bioCount) {
+        bioTextarea.addEventListener('input', function () {
+            bioCount.textContent = this.value.length;
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Mentors - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mentorship.css') }}">
+<style>
+    .mentor-card {
+        position: relative;
+    }
+
+    .request-status {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-connected {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s;
+    }
+
+    .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background-color: white;
+        border-radius: 10px;
+        padding: 30px;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        animation: slideUp 0.3s;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #212529;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #6c757d;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+    }
+
+    .close-btn:hover {
+        color: #212529;
+    }
+
+    .modal-body {
+        margin-bottom: 20px;
+    }
+
+    .modal-body label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #212529;
+    }
+
+    .modal-body textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        resize: vertical;
+        min-height: 100px;
+        font-family: inherit;
+    }
+
+    .modal-body textarea:focus {
+        outline: none;
+        border-color: #0062cc;
+        box-shadow: 0 0 0 3px rgba(0, 98, 204, 0.1);
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+
+    .btn-disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <header class="page-header">
+        <h1>Find Your Mentor</h1>
+        <p>Connect with verified alumni and get guidance for your career</p>
+    </header>
+
+    <section class="mentors-grid">
+        {% if alumni_list %}
+        {% for alumni in alumni_list %}
+        {% set is_connected = alumni in current_user.connected_mentors %}
+
+        <div class="mentor-card">
+            {% if is_connected %}
+            <span class="request-status status-connected">
+                <i class="fas fa-check-circle"></i> Connected
+            </span>
+            {% endif %}
+
+            <div class="mentor-avatar-large">{{ alumni.full_name[0].upper() }}{{
+                alumni.full_name.split()[1][0].upper() if alumni.full_name.split()|length > 1 else '' }}</div>
+            <h3>{{ alumni.full_name }}</h3>
+            <p class="position">{{ alumni.position or 'Alumni' }}</p>
+            <p class="company">{% if alumni.company %}{{ alumni.company }}{% else %}Batch '{{ alumni.graduation_year
+                }}{% endif %}</p>
+            {% if alumni.bio %}
+            <p class="bio">{{ alumni.bio[:100] }}{% if alumni.bio|length > 100 %}...{% endif %}</p>
+            {% endif %}
+
+            {% if is_connected %}
+            <button class="btn-secondary btn-block"
+                onclick="window.location.href='{{ url_for('messages.compose', to=alumni.id) }}'">
+                <i class="fas fa-envelope"></i> Message
+            </button>
+            {% else %}
+            <button type="button" class="btn-primary btn-block"
+                onclick="openRequestModal('{{ alumni.id }}', '{{ alumni.full_name }}')">
+                <i class="fas fa-user-plus"></i> Connect
+            </button>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No verified alumni found. Check back later!</p>
+        {% endif %}
+    </section>
+</main>
+
+
+<div id="requestModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Send Mentorship Request</h2>
+            <button type="button" class="close-btn" onclick="closeRequestModal()">&times;</button>
+        </div>
+        <form id="requestForm" method="POST" action="">
+            <div class="modal-body">
+                <p style="margin-bottom: 15px; color: #6c757d;">
+                    You're requesting mentorship from <strong id="alumniName"></strong>.
+                </p>
+                <label for="message">Add a personal message (optional)</label>
+                <textarea id="message" name="message"
+                    placeholder="Introduce yourself and explain why you'd like their mentorship..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeRequestModal()">Cancel</button>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openRequestModal(alumniId, alumniName) {
+        const modal = document.getElementById('requestModal');
+        const form = document.getElementById('requestForm');
+        const nameElement = document.getElementById('alumniName');
+
+        form.action = "{{ url_for('student.send_connection_request', alumni_id='ALUMNI_ID') }}".replace('ALUMNI_ID', alumniId);
+        nameElement.textContent = alumniName;
+
+        modal.classList.add('show');
+    }
+
+    function closeRequestModal() {
+        const modal = document.getElementById('requestModal');
+        const form = document.getElementById('requestForm');
+        const messageField = document.getElementById('message');
+
+        modal.classList.remove('show');
+        messageField.value = '';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+        const modal = document.getElementById('requestModal');
+        if (event.target === modal) {
+            closeRequestModal();
+        }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeRequestModal();
+        }
+    });
+</script>
+{% endblock %}

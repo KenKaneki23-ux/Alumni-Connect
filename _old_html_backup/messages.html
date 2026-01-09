@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Messages</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="messages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="no-scroll"> <!-- Add no-scroll to body to handle fixed chat height -->
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="mentorship.html">Mentorship</a></li>
+                <li><a href="opportunities.html">Post Opportunities</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="#" class="active">Messages</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Interface Container -->
+    <div class="chat-container">
+        
+        <!-- Sidebar: User List -->
+        <aside class="chat-sidebar">
+            <div class="chat-header">
+                <h2>Messages</h2>
+                <div class="chat-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+            </div>
+
+            <div class="conversation-list">
+                
+                <!-- Conversation 1 (Active) -->
+                <div class="conversation active">
+                    <div class="user-avatar" style="background-color: #e3f2fd; color: #0062cc;">JS</div>
+                    <div class="conversation-info">
+                        <div class="top-row">
+                            <h4>Jessica Smith</h4>
+                            <span class="time">10:30 AM</span>
+                        </div>
+                        <p class="preview">Thanks for the update!</p>
+                    </div>
+                </div>
+
+                <!-- Conversation 2 -->
+                <div class="conversation">
+                    <div class="user-avatar" style="background-color: #fff3e0; color: #e65100;">DR</div>
+                    <div class="conversation-info">
+                        <div class="top-row">
+                            <h4>David Ross</h4>
+                            <span class="time">Yesterday</span>
+                        </div>
+                        <p class="preview">Can we reschedule the meeting?</p>
+                    </div>
+                </div>
+
+                <!-- Conversation 3 -->
+                <div class="conversation unread">
+                    <div class="user-avatar" style="background-color: #e8f5e9; color: #1b5e20;">AL</div>
+                    <div class="conversation-info">
+                        <div class="top-row">
+                            <h4>Amanda Lee</h4>
+                            <span class="time">Tue</span>
+                        </div>
+                        <p class="preview"><b>New opportunity at...</b></p>
+                    </div>
+                    <div class="unread-dot"></div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <section class="chat-main">
+            
+            <!-- Active Chat Header -->
+            <div class="chat-main-header">
+                <div class="user-details">
+                    <div class="user-avatar small" style="background-color: #e3f2fd; color: #0062cc;">JS</div>
+                    <div>
+                        <h3>Jessica Smith</h3>
+                        <span class="status">Online</span>
+                    </div>
+                </div>
+                <div class="header-options">
+                    <i class="fas fa-phone"></i>
+                    <i class="fas fa-video"></i>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+
+            <!-- Messages List -->
+            <div class="messages-area">
+                
+                <div class="date-divider">Today</div>
+
+                <!-- Message Received -->
+                <div class="message received">
+                    <div class="msg-bubble">
+                        Hi! I saw your profile and wanted to connect regarding the mentorship program.
+                    </div>
+                    <span class="msg-time">10:00 AM</span>
+                </div>
+
+                <!-- Message Sent -->
+                <div class="message sent">
+                    <div class="msg-bubble">
+                        Hi Jessica! Thanks for reaching out. I'd love to help. What questions do you have?
+                    </div>
+                    <span class="msg-time">10:05 AM</span>
+                </div>
+
+                <!-- Message Received -->
+                <div class="message received">
+                    <div class="msg-bubble">
+                        That's great! I'm mostly interested in how you transitioned into Product Management.
+                    </div>
+                    <span class="msg-time">10:15 AM</span>
+                </div>
+
+                 <!-- Message Sent -->
+                 <div class="message sent">
+                    <div class="msg-bubble">
+                        Sure, we can schedule a call to discuss that in detail.
+                    </div>
+                    <span class="msg-time">10:28 AM</span>
+                </div>
+
+                <!-- Message Received -->
+                <div class="message received">
+                    <div class="msg-bubble">
+                        Thanks for the update!
+                    </div>
+                    <span class="msg-time">10:30 AM</span>
+                </div>
+
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <button class="icon-btn"><i class="fas fa-paperclip"></i></button>
+                <input type="text" placeholder="Type a message...">
+                <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+
+        </section>
+
+    </div>
+</body>
+</html>

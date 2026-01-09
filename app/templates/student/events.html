@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Events - Alumni Connect{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+        <header style="margin-bottom: 30px;">
+            <h1 style="font-size: 32px; margin-bottom: 10px;">Upcoming Events</h1>
+            <p style="color: #6c757d;">Connect with alumni and build your network</p>
+        </header>
+
+        {% if events %}
+        <div style="display: grid; gap: 20px;">
+            {% for event in events %}
+            <div
+                style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; gap: 20px;">
+                
+                <div
+                    style="flex-shrink: 0; width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;">
+                    <span style="font-size: 28px; font-weight: 700; line-height: 1;">{{ event.date.day }}</span>
+                    <span style="font-size: 14px; text-transform: uppercase; font-weight: 600;">{{
+                        event.date.strftime('%b') }}</span>
+                </div>
+
+                
+                <div style="flex-grow: 1;">
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: #212529;">{{ event.title }}</h3>
+
+                    <div style="display: flex; gap: 20px; margin-bottom: 12px; flex-wrap: wrap;">
+                        <span style="color: #6c757d; font-size: 14px;">
+                            <i class="fas fa-clock"></i> {{ event.date.strftime('%I:%M %p') }}
+                        </span>
+                        {% if event.location %}
+                        <span style="color: #6c757d; font-size: 14px;">
+                            <i class="fas fa-map-marker-alt"></i> {{ event.location }}
+                        </span>
+                        {% endif %}
+                        {% if event.event_type %}
+                        <span style="color: #6c757d; font-size: 14px;">
+                            <i class="fas fa-tag"></i> {{ event.event_type.title() }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    {% if event.description %}
+                    <p style="color: #495057; margin-bottom: 15px; line-height: 1.6;">{{ event.description[:150] }}{% if
+                        event.description|length > 150 %}...{% endif %}</p>
+                    {% endif %}
+
+                    <a href="#"
+                        style="display: inline-block; padding: 8px 20px; background: #0062cc; color: white; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 14px;">
+                        Register
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 60px 20px;">
+            <i class="fas fa-calendar-alt" style="font-size: 64px; color: #dee2e6; margin-bottom: 20px;"></i>
+            <h3 style="color: #6c757d; margin-bottom: 10px;">No upcoming events</h3>
+            <p style="color: #adb5bd;">Check back later for new events and workshops</p>
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Mentorship</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mentorship.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar (Same as Dashboard, but Mentorship is active) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#" class="active">Mentorship</a></li>
+                <li><a href="opportunities.html">Post Opportunities</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Header Section -->
+        <header class="page-header">
+            <div class="header-content">
+                <h1>Find a Mentor</h1>
+                <p>Connect with experienced alumni to guide your career path.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary">Become a Mentor</button>
+            </div>
+        </header>
+
+        <!-- Search and Filters -->
+        <section class="filter-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search by name, company, or role...">
+            </div>
+            <div class="filter-dropdowns">
+                <select>
+                    <option value="">All Industries</option>
+                    <option value="tech">Technology</option>
+                    <option value="finance">Finance</option>
+                    <option value="health">Healthcare</option>
+                </select>
+                <select>
+                    <option value="">Expertise</option>
+                    <option value="leadership">Leadership</option>
+                    <option value="coding">Software Development</option>
+                    <option value="marketing">Marketing</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Mentors Grid -->
+        <section class="mentors-grid">
+            
+            <!-- Mentor Card 1 -->
+            <div class="mentor-card">
+                <div class="mentor-header">
+                    <div class="mentor-img" style="background-color: #e3f2fd; color: #0062cc;">JS</div> <!-- Placeholder for image -->
+                    <div class="status-badge available">Available</div>
+                </div>
+                <div class="mentor-body">
+                    <h3>Pawan Barman</h3>
+                    <p class="role">Senior Product Manager</p>
+                    <p class="company"><i class="fas fa-building"></i> TechGlobal Inc.</p>
+                    <div class="skills-container">
+                        <span class="skill-tag">Product Management</span>
+                        <span class="skill-tag">Strategy</span>
+                        <span class="skill-tag">UX</span>
+                    </div>
+                </div>
+                <div class="mentor-footer">
+                    <button class="btn-outline">View Profile</button>
+                    <button class="btn-fill">Request</button>
+                </div>
+            </div>
+
+            <!-- Mentor Card 2 -->
+            <div class="mentor-card">
+                <div class="mentor-header">
+                    <div class="mentor-img" style="background-color: #fff3e0; color: #e65100;">DR</div>
+                    <div class="status-badge busy">Busy</div>
+                </div>
+                <div class="mentor-body">
+                    <h3>Rani Monal</h3>
+                    <p class="role">Software Engineer III</p>
+                    <p class="company"><i class="fas fa-building"></i> FinSystems</p>
+                    <div class="skills-container">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Cloud</span>
+                    </div>
+                </div>
+                <div class="mentor-footer">
+                    <button class="btn-outline">View Profile</button>
+                    <button class="btn-fill" disabled style="opacity: 0.5; cursor: not-allowed;">Request</button>
+                </div>
+            </div>
+
+            <!-- Mentor Card 3 -->
+            <div class="mentor-card">
+                <div class="mentor-header">
+                    <div class="mentor-img" style="background-color: #e8f5e9; color: #1b5e20;">AL</div>
+                    <div class="status-badge available">Available</div>
+                </div>
+                <div class="mentor-body">
+                    <h3>Tushar Das</h3>
+                    <p class="role">Marketing Director</p>
+                    <p class="company"><i class="fas fa-building"></i> Creative Solutions</p>
+                    <div class="skills-container">
+                        <span class="skill-tag">Digital Marketing</span>
+                        <span class="skill-tag">Branding</span>
+                    </div>
+                </div>
+                <div class="mentor-footer">
+                    <button class="btn-outline">View Profile</button>
+                    <button class="btn-fill">Request</button>
+                </div>
+            </div>
+
+             <!-- Mentor Card 4 -->
+             <div class="mentor-card">
+                <div class="mentor-header">
+                    <div class="mentor-img" style="background-color: #f3e5f5; color: #4a148c;">MK</div>
+                    <div class="status-badge available">Available</div>
+                </div>
+                <div class="mentor-body">
+                    <h3>Shubham Pawar</h3>
+                    <p class="role">Data Scientist</p>
+                    <p class="company"><i class="fas fa-building"></i> DataCorp</p>
+                    <div class="skills-container">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="mentor-footer">
+                    <button class="btn-outline">View Profile</button>
+                    <button class="btn-fill">Request</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

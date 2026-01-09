@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if edit_mode %}Edit Event{% else %}Host an Event{% endif %} - Alumni Connect
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/alumni_dashboard.css') }}">
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #212529;
+        font-size: 0.95rem;
+    }
+
+    .form-group label .required {
+        color: #dc3545;
+        margin-left: 3px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="date"],
+    .form-group input[type="time"],
+    .form-group input[type="number"],
+    .form-group input[type="url"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #0062cc;
+        box-shadow: 0 0 0 3px rgba(0, 98, 204, 0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+        font-family: inherit;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .btn-submit {
+        padding: 12px 30px;
+        background: #0062cc;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+        background: #004a99;
+    }
+
+    .btn-cancel {
+        padding: 12px 30px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-cancel:hover {
+        background: #545b62;
+    }
+
+    .form-hint {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+
+    .conditional-field {
+        margin-top: 10px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border-left: 3px solid #0062cc;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <header class="welcome-header">
+        <div class="header-text">
+            <h1>{% if edit_mode %}Edit Event{% else %}Host an Event{% endif %}</h1>
+            <p>{% if edit_mode %}Update your event details{% else %}Create and host events for the alumni community{%
+                endif %}</p>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <form method="POST"
+            action="{% if edit_mode %}{{ url_for('alumni.edit_event', event_id=event.id) }}{% else %}{{ url_for('alumni.post_event') }}{% endif %}">
+
+            <div class="form-group">
+                <label for="title">Event Title <span class="required">*</span></label>
+                <input type="text" id="title" name="title" value="{% if event %}{{ event.title }}{% endif %}" required
+                    placeholder="e.g., Career Development Workshop">
+            </div>
+
+            <div class="form-group">
+                <label for="event_type">Event Type <span class="required">*</span></label>
+                <select id="event_type" name="event_type" required>
+                    <option value="">Select a type</option>
+                    <option value="webinar" {% if event and event.event_type=='webinar' %}selected{% endif %}>Webinar
+                    </option>
+                    <option value="workshop" {% if event and event.event_type=='workshop' %}selected{% endif %}>
+                        Workshop</option>
+                    <option value="reunion" {% if event and event.event_type=='reunion' %}selected{% endif %}>Reunion
+                    </option>
+                    <option value="seminar" {% if event and event.event_type=='seminar' %}selected{% endif %}>Seminar
+                    </option>
+                    <option value="networking" {% if event and event.event_type=='networking' %}selected{% endif %}>
+                        Networking</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">Event Date <span class="required">*</span></label>
+                    <input type="date" id="date" name="date"
+                        value="{% if event %}{{ event.date.strftime('%Y-%m-%d') }}{% endif %}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Event Time</label>
+                    <input type="time" id="time" name="time"
+                        value="{% if event %}{{ event.date.strftime('%H:%M') }}{% endif %}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Event Description <span class="required">*</span></label>
+                <textarea id="description" name="description" required
+                    placeholder="Describe the event, what attendees will learn or experience...">{% if event %}{{ event.description }}{% endif %}</textarea>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="is_online" name="is_online" {% if event and event.is_online %}checked{%
+                        endif %} onchange="toggleLocationFields()">
+                    <label for="is_online">This is an online event</label>
+                </div>
+            </div>
+
+            <div id="location-field" class="form-group"
+                style="{% if event and event.is_online %}display: none;{% endif %}">
+                <label for="location">Venue Location</label>
+                <input type="text" id="location" name="location" value="{% if event %}{{ event.location }}{% endif %}"
+                    placeholder="e.g., University Auditorium, Building A">
+            </div>
+
+            <div id="meeting-link-field" class="form-group"
+                style="{% if event and not event.is_online %}display: none;{% endif %}">
+                <label for="meeting_link">Meeting Link</label>
+                <input type="url" id="meeting_link" name="meeting_link"
+                    value="{% if event %}{{ event.meeting_link }}{% endif %}"
+                    placeholder="e.g., https://zoom.us/j/123456789">
+                <p class="form-hint">Provide a Zoom, Google Meet, or other meeting link for online attendees.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="max_attendees">Maximum Attendees (Optional)</label>
+                <input type="number" id="max_attendees" name="max_attendees"
+                    value="{% if event and event.max_attendees %}{{ event.max_attendees }}{% endif %}" min="1"
+                    placeholder="e.g., 50">
+                <p class="form-hint">Leave blank for unlimited attendees.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel"
+                    onclick="window.location.href='{{ url_for('alumni.events') }}'">Cancel</button>
+                <button type="submit" class="btn-submit">
+                    {% if edit_mode %}
+                    <i class="fas fa-save"></i> Update Event
+                    {% else %}
+                    <i class="fas fa-calendar-plus"></i> Host Event
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    function toggleLocationFields() {
+        const isOnline = document.getElementById('is_online').checked;
+        const locationField = document.getElementById('location-field');
+        const meetingLinkField = document.getElementById('meeting-link-field');
+
+        if (isOnline) {
+            locationField.style.display = 'none';
+            meetingLinkField.style.display = 'block';
+        } else {
+            locationField.style.display = 'block';
+            meetingLinkField.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}

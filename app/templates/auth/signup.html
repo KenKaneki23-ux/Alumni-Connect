@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Alumni Connect</h2>
+            <p>Create your account</p>
+        </div>
+
+        
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i>
+            <div class="info-text">
+                <strong>Note:</strong> Enrollment numbers should be alphanumeric and 8-12 characters. Alumni profiles
+                require admin verification before appearing in the directory.
+            </div>
+        </div>
+
+        <form action="{{ url_for('auth.signup') }}" method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="e.g. John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="e.g. john@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter secure password" required minlength="6">
+            </div>
+
+            <div class="form-group" id="enrollmentGroup">
+                <label>Enrollment Number <span style="font-weight: 400; color: #6c757d; font-size: 13px;">(Students &
+                        Alumni only)</span></label>
+                <input type="text" id="enrollmentInput" name="enrollment_number" placeholder="e.g., 2021CS001" required>
+                <small class="form-text">Your official college enrollment/roll number</small>
+            </div>
+
+            <div class="form-group">
+                <label>I am a</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="role" value="student" checked onchange="toggleEnrollmentField()">
+                        Student
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="role" value="alumni" onchange="toggleEnrollmentField()"> Alumni
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="role" value="admin" onchange="toggleEnrollmentField()"> Admin
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" id="academicYearGroup">
+                <label>Academic Year <span style="font-weight: 400; color: #6c757d; font-size: 13px;">(Students & Alumni
+                        only)</span></label>
+                <input type="text" id="academicYearInput" name="academic_year" placeholder="e.g., 2024">
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Sign Up</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleEnrollmentField() {
+        const enrollmentInput = document.getElementById('enrollmentInput');
+        const enrollmentGroup = document.getElementById('enrollmentGroup');
+        const academicYearInput = document.getElementById('academicYearInput');
+        const academicYearGroup = document.getElementById('academicYearGroup');
+        const selectedRole = document.querySelector('input[name="role"]:checked').value;
+
+        if (selectedRole === 'admin') {
+            // Disable both fields for admin
+            enrollmentInput.disabled = true;
+            enrollmentInput.required = false;
+            enrollmentInput.value = '';
+            enrollmentGroup.style.opacity = '0.5';
+            enrollmentGroup.style.pointerEvents = 'none';
+
+            academicYearInput.disabled = true;
+            academicYearInput.value = '';
+            academicYearGroup.style.opacity = '0.5';
+            academicYearGroup.style.pointerEvents = 'none';
+        } else {
+            // Enable for student and alumni
+            enrollmentInput.disabled = false;
+            enrollmentInput.required = true;
+            enrollmentGroup.style.opacity = '1';
+            enrollmentGroup.style.pointerEvents = 'auto';
+
+            academicYearInput.disabled = false;
+            academicYearGroup.style.opacity = '1';
+            academicYearGroup.style.pointerEvents = 'auto';
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+
+    
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Admin Overview</h1>
+            <p>Welcome, Administrator. You have <strong style="color: #d93025;">{{ pending_verifications }} pending
+                    requests</strong> requiring attention.</p>
+        </div>
+    </header>
+
+    
+    <section class="stats-grid">
+        <div class="stat-card" onclick="scrollToSection('users')" style="cursor: pointer;">
+            <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <h3>{{ total_users }}</h3>
+                <p>Total Members</p>
+            </div>
+        </div>
+        <div class="stat-card" onclick="scrollToSection('verifications')" style="cursor: pointer;">
+            <div class="stat-icon warning"><i class="fas fa-user-clock"></i></div>
+            <div class="stat-info">
+                <h3>{{ pending_verifications }}</h3>
+                <p>Pending Verifications</p>
+            </div>
+        </div>
+        <div class="stat-card" onclick="scrollToSection('verifications')" style="cursor: pointer;">
+            <div class="stat-icon green"><i class="fas fa-user-graduate"></i></div>
+            <div class="stat-info">
+                <h3>{{ verified_alumni }}</h3>
+                <p>Verified Alumni</p>
+            </div>
+        </div>
+        <div class="stat-card" onclick="scrollToSection('users')" style="cursor: pointer;">
+            <div class="stat-icon red"><i class="fas fa-ban"></i></div>
+            <div class="stat-info">
+                <h3>{{ total_users - (total_users|int) if total_users else 0 }}</h3>
+                <p>Banned Users</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="dashboard-section" id="verifications">
+        <div class="section-header">
+            <h2><i class="fas fa-exclamation-circle" style="color: #d93025;"></i> Pending Verification Requests</h2>
+            <button class="btn-text">View All Requests</button>
+        </div>
+
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Role / Batch</th>
+                        <th>Proof Document</th>
+                        <th>Date Applied</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if pending_alumni %}
+                    {% for alumni in pending_alumni %}
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" style="background-color: #e3f2fd; color: #0062cc;">{{
+                                    alumni.full_name[0].upper() }}{{ alumni.full_name.split()[1][0].upper() if
+                                    alumni.full_name.split()|length > 1 else '' }}</div>
+                                <div>
+                                    <span class="name">{{ alumni.full_name }}</span>
+                                    <span class="id-text">{{ alumni.email }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-alumni">Alumni</span> {{ alumni.graduation_year }}</td>
+                        <td>
+                            {% if alumni.verification_proof %}
+                            <a href="#" class="link-proof"><i class="fas fa-paperclip"></i> View Document</a>
+                            {% else %}
+                            <span class="missing-proof">Missing Document</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ alumni.created_at.strftime('%b %d, %Y') }}</td>
+                        <td class="text-right">
+                            <form action="{{ url_for('admin.reject_alumni', user_id=alumni.id) }}" method="POST"
+                                style="display: inline;">
+                                <button type="submit" class="action-btn btn-reject" title="Reject Request"><i
+                                        class="fas fa-times"></i></button>
+                            </form>
+                            <form action="{{ url_for('admin.approve_alumni', user_id=alumni.id) }}" method="POST"
+                                style="display: inline;">
+                                <button type="submit" class="action-btn btn-approve" title="Verify & Approve"><i
+                                        class="fas fa-check"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px; color: #6c757d;">No pending
+                            verification requests</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    
+    <section class="dashboard-section" id="users">
+        <div class="section-header">
+            <h2><i class="fas fa-database"></i> Member Directory</h2>
+        </div>
+
+        
+        <div class="control-bar">
+            <div class="search-input">
+                <i class="fas fa-search"></i>
+                <input type="text" id="userSearch" placeholder="Search by Name, Email, or Enrollment ID..."
+                    onkeyup="filterUsers()">
+            </div>
+            <div class="action-group">
+                <select class="role-filter" id="roleFilter" onchange="filterUsers()">
+                    <option value="">All Roles</option>
+                    <option value="alumni">Alumni</option>
+                    <option value="student">Student</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <select class="status-filter" id="statusFilter" onchange="filterUsers()">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User Details</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th class="text-right">Admin Privileges</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    {% if all_users %}
+                    {% for user in all_users %}
+                    <tr class="user-row" data-name="{{ user.full_name|lower }}" data-email="{{ user.email|lower }}"
+                        data-role="{{ user.role }}"
+                        data-status="{% if user.is_active %}active{% else %}inactive{% endif %}">
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" style="background-color: #e3f2fd; color: #0062cc;">{{
+                                    user.full_name[0].upper() }}{{ user.full_name.split()[1][0].upper() if
+                                    user.full_name.split()|length > 1 else '' }}</div>
+                                <div>
+                                    <span class="name">{{ user.full_name }}</span>
+                                    <span class="email">{{ user.email }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-{{ user.role }}">{{ user.role.title() }}</span></td>
+                        <td>{{ user.department if user.department else 'N/A' }}</td>
+                        <td><span class="status-dot {% if user.is_active %}active{% else %}inactive{% endif %}">{% if
+                                user.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+                        <td class="text-right">
+                            <button class="btn-icon" title="Edit User"
+                                onclick="alert('Edit functionality coming soon!');"><i class="fas fa-edit"></i></button>
+                            <form id="ban-form-{{ user.id }}" action="{{ url_for('admin.ban_user', user_id=user.id) }}"
+                                method="POST" style="display: inline;">
+                                <button type="button" class="btn-icon ban" title="Ban User"
+                                    onclick="if(confirm('Are you sure you want to ban this user?')) document.getElementById('ban-form-{{ user.id }}').submit();"><i
+                                        class="fas fa-ban"></i></button>
+                            </form>
+                            <form id="delete-form-{{ user.id }}"
+                                action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST"
+                                style="display: inline;">
+                                <button type="button" class="btn-icon delete" title="Delete Permanently"
+                                    onclick="if(confirm('Are you sure you want to permanently delete this user?')) document.getElementById('delete-form-{{ user.id }}').submit();"><i
+                                        class="fas fa-trash-alt"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px; color: #6c757d;">No users found</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        
+        <div class="pagination">
+            <span>Showing <span id="visibleCount">{{ all_users|length }}</span> of {{ total_users }} members</span>
+            <div class="page-controls">
+                <button disabled>Previous</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>Next</button>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    // Smooth scroll to section
+    function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Filter users based on search and filters
+    function filterUsers() {
+        const searchValue = document.getElementById('userSearch').value.toLowerCase();
+        const roleFilter = document.getElementById('roleFilter').value;
+        const statusFilter = document.getElementById('statusFilter').value;
+
+        const rows = document.querySelectorAll('.user-row');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const name = row.getAttribute('data-name');
+            const email = row.getAttribute('data-email');
+            const role = row.getAttribute('data-role');
+            const status = row.getAttribute('data-status');
+
+            // Check search match
+            const searchMatch = !searchValue || name.includes(searchValue) || email.includes(searchValue);
+
+            // Check role filter
+            const roleMatch = !roleFilter || role === roleFilter;
+
+            // Check status filter
+            const statusMatch = !statusFilter || status === statusFilter;
+
+            // Show/hide row
+            if (searchMatch && roleMatch && statusMatch) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // Update visible count
+        document.getElementById('visibleCount').textContent = visibleCount;
+    }
+</script>
+{% endblock %}

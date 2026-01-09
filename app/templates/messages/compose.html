@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}New Message - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .compose-container {
+        max-width: 600px;
+        margin: 60px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .compose-header {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .compose-header h1 {
+        margin: 0 0 10px 0;
+        font-size: 28px;
+        color: #212529;
+    }
+
+    .compose-header p {
+        color: #6c757d;
+        margin: 0;
+    }
+
+    .user-list {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .user-item {
+        padding: 15px 20px;
+        border-bottom: 1px solid #f1f3f5;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .user-item:last-child {
+        border-bottom: none;
+    }
+
+    .user-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .user-info {
+        flex-grow: 1;
+    }
+
+    .user-name {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 4px;
+        color: #212529;
+    }
+
+    .user-meta {
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #0062cc;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .user-list::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .user-list::-webkit-scrollbar-track {
+        background: #f1f3f5;
+    }
+
+    .user-list::-webkit-scrollbar-thumb {
+        background: #ced4da;
+        border-radius: 3px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="compose-container">
+        <a href="{{ url_for('messages.inbox') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Messages
+        </a>
+
+        <div class="compose-header">
+            <h1><i class="fas fa-paper-plane"></i> New Message</h1>
+            <p>Select a person to start a conversation</p>
+        </div>
+
+        <div class="user-list">
+            {% if all_users %}
+            {% for user in all_users %}
+            <a href="{{ url_for('messages.conversation', user_id=user.id) }}" class="user-item">
+                <div class="user-avatar"
+                    style="background: linear-gradient(135deg, {% if user.role == 'student' %}#6f42c1{% elif user.role == 'alumni' %}#0062cc{% else %}#28a745{% endif %} 0%, {% if user.role == 'student' %}#9b59b6{% elif user.role == 'alumni' %}#007bff{% else %}#20c997{% endif %} 100%);">
+                    {{ user.full_name[0].upper() }}
+                </div>
+                <div class="user-info">
+                    <div class="user-name">{{ user.full_name }}</div>
+                    <div class="user-meta">
+                        {{ user.role.title() }}
+                        {% if user.role == 'student' and user.department %}
+                        - {{ user.department }}
+                        {% elif user.role == 'alumni' and user.company %}
+                        - {{ user.company }}
+                        {% endif %}
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right" style="color: #ced4da;"></i>
+            </a>
+            {% endfor %}
+            {% else %}
+            <div style="padding: 40px; text-align: center; color: #6c757d;">
+                <i class="fas fa-users" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                <p>No users available</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}

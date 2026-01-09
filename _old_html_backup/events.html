@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="events.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect
+            </div>
+            <ul class="nav-links">
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="mentorship.html">Mentorship</a></li>
+                <li><a href="opportunities.html">Post Opportunities</a></li>
+                <li><a href="#" class="active">Events</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-content">
+                <h1>Upcoming Events</h1>
+                <p>Join workshops, reunions, and webinars.</p>
+            </div>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Create Event</button>
+        </header>
+
+        <div class="events-layout">
+            
+            <!-- Sidebar: Calendar & Filters -->
+            <aside class="events-sidebar">
+                <div class="sidebar-widget">
+                    <h3>Filter by Type</h3>
+                    <ul class="category-list">
+                        <li><input type="checkbox" checked> <label>All Events</label></li>
+                        <li><input type="checkbox"> <label>Webinars</label></li>
+                        <li><input type="checkbox"> <label>Reunions</label></li>
+                        <li><input type="checkbox"> <label>Workshops</label></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-widget">
+                    <h3>Events Calendar</h3>
+                    <div class="mini-calendar">
+                        <div class="cal-header">October 2025</div>
+                        <div class="cal-grid">
+                            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                            <span class="muted">28</span><span class="muted">29</span><span class="muted">30</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                            <span>5</span><span>6</span><span>7</span><span class="active-date">8</span><span>9</span><span>10</span><span>11</span>
+                            <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Grid: Event Cards -->
+            <section class="events-grid">
+                
+                <!-- Event Card 1 -->
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="date-badge">
+                            <span class="day">15</span>
+                            <span class="month">OCT</span>
+                        </div>
+                        <span class="event-type">Webinar</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Future of AI in Tech</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 10:00 AM - 12:00 PM</span>
+                            <span><i class="fas fa-video"></i> Online (Zoom)</span>
+                        </div>
+                        <p>Join industry leaders as they discuss the impact of AI on software development careers.</p>
+                        <div class="event-footer">
+                            <div class="attendees">
+                                <span class="avatar-sm">A</span>
+                                <span class="avatar-sm">B</span>
+                                <span class="count">+120 attending</span>
+                            </div>
+                            <button class="btn-outline-sm">Register</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);">
+                        <div class="date-badge">
+                            <span class="day">22</span>
+                            <span class="month">OCT</span>
+                        </div>
+                        <span class="event-type">Reunion</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Class of 2015 Annual Meetup</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 6:00 PM - 9:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Grand Hall, Campus</span>
+                        </div>
+                        <p>Reconnect with old friends and network with peers from the batch of 2015.</p>
+                        <div class="event-footer">
+                            <div class="attendees">
+                                <span class="avatar-sm">J</span>
+                                <span class="avatar-sm">K</span>
+                                <span class="count">+45 attending</span>
+                            </div>
+                            <button class="btn-outline-sm">Register</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="event-card">
+                    <div class="event-image" style="background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);">
+                        <div class="date-badge">
+                            <span class="day">05</span>
+                            <span class="month">NOV</span>
+                        </div>
+                        <span class="event-type">Workshop</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Resume Building Workshop</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 2:00 PM - 4:00 PM</span>
+                            <span><i class="fas fa-video"></i> Google Meet</span>
+                        </div>
+                        <p>Learn how to craft a perfect resume with tips from HR professionals.</p>
+                        <div class="event-footer">
+                            <div class="attendees">
+                                <span class="avatar-sm">M</span>
+                                <span class="count">+80 attending</span>
+                            </div>
+                            <button class="btn-outline-sm">Register</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+</body>
+</html>

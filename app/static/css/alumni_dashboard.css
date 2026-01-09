@@ -1,0 +1,208 @@
+
+.alumni-badge {
+    background-color: #fff3cd;
+    color: #856404; 
+    font-size: 0.6rem;
+    padding: 2px 5px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 5px;
+    border: 1px solid #ffeeba;
+}
+
+.alumni-avatar {
+    background-color: #0d6efd; 
+}
+
+
+.welcome-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.header-text h1 { margin-bottom: 5px; font-size: 1.8rem; }
+.header-text p { color: var(--text-muted); }
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    font-size: 0.95rem;
+}
+
+.btn-primary { background-color: var(--primary-blue); color: white; }
+.btn-primary:hover { background-color: #0b5ed7; }
+
+.btn-secondary { background-color: #f8f9fa; color: var(--text-dark); border: 1px solid var(--border-color); }
+.btn-secondary:hover { background-color: #e9ecef; }
+
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 45px; height: 45px;
+    border-radius: 8px;
+    display: flex; justify-content: center; align-items: center;
+    color: white; font-size: 1.2rem;
+}
+.stat-icon.orange { background-color: var(--icon-orange); }
+.stat-icon.blue { background-color: var(--primary-blue); }
+.stat-icon.green { background-color: var(--icon-green); }
+
+.stat-data h3 { font-size: 1.4rem; margin: 0; line-height: 1; }
+.stat-data p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+
+.content-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card-header-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-header-row h2 { font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+.badge-count {
+    background-color: #dc3545; color: white;
+    font-size: 0.75rem; padding: 2px 8px; border-radius: 10px;
+}
+.link-btn { color: var(--primary-blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+
+
+.request-item {
+    background-color: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.student-info { display: flex; gap: 12px; margin-bottom: 12px; }
+.student-info h4 { margin: 0 0 2px 0; font-size: 1rem; }
+.student-info p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.student-info .note {
+    margin-top: 5px; font-style: italic; color: var(--text-dark); background: #f0f2f5;
+    padding: 5px 8px; border-radius: 4px; display: inline-block;
+}
+
+.action-buttons { display: flex; gap: 8px; }
+
+.btn-accept {
+    background-color: #198754; color: white; border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
+}
+.btn-accept:hover { background-color: #146c43; }
+
+.btn-decline {
+    background-color: white; border: 1px solid #dc3545; color: #dc3545;
+    padding: 6px 10px; border-radius: 6px; cursor: pointer;
+}
+.btn-decline:hover { background-color: #fce8e6; }
+
+.btn-icon-only {
+    background-color: white; border: 1px solid var(--border-color); color: var(--text-muted);
+    padding: 6px 10px; border-radius: 6px; cursor: pointer;
+}
+.btn-icon-only:hover { color: var(--primary-blue); border-color: var(--primary-blue); }
+
+
+.job-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid #f1f1f1;
+}
+.job-item:last-child { border-bottom: none; }
+
+.job-info h4 { font-size: 0.95rem; margin: 0 0 4px 0; }
+.job-info .meta { font-size: 0.8rem; color: var(--text-muted); }
+
+.job-stats { text-align: right; }
+.applicant-count { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+.status { font-size: 0.75rem; text-transform: uppercase; font-weight: 700; }
+.status.active { color: #198754; }
+.status.closed { color: #dc3545; }
+
+.job-actions { margin-left: 15px; color: var(--text-muted); cursor: pointer; }
+.job-actions:hover { color: var(--primary-blue); }
+
+
+.sidebar-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+
+.event-mini { display: flex; gap: 12px; margin-bottom: 15px; }
+.date-box {
+    background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 6px;
+    padding: 5px 10px; text-align: center; min-width: 50px;
+}
+.d-day { display: block; font-weight: 700; font-size: 1.1rem; line-height: 1; }
+.d-month { display: block; font-size: 0.65rem; color: var(--primary-blue); font-weight: 600; }
+
+.event-info h4 { font-size: 0.9rem; margin: 0 0 3px 0; }
+.tag-hosting {
+    background-color: #e7f1ff; color: #0d6efd; font-size: 0.7rem; padding: 2px 6px;
+    border-radius: 4px; font-weight: 600; text-transform: uppercase;
+}
+.event-info .time { font-size: 0.75rem; color: var(--text-muted); }
+
+
+.network-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.avatar-xs {
+    width: 32px; height: 32px; background-color: #e9ecef; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+    font-weight: 600; color: #555;
+}
+.net-info { flex-grow: 1; }
+.net-info span { display: block; font-size: 0.9rem; font-weight: 500; }
+.net-info small { font-size: 0.75rem; color: var(--text-muted); }
+
+.add-icon { color: var(--primary-blue); cursor: pointer; }

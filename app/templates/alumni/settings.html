@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/alumni_dashboard.css') }}">
+<style>
+    .settings-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .settings-section {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+    }
+
+    .settings-section h2 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        color: #212529;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #212529;
+        font-size: 0.95rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="url"],
+    .form-group input[type="password"],
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #0062cc;
+        box-shadow: 0 0 0 3px rgba(0, 98, 204, 0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+        font-family: inherit;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .form-hint {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .btn-save {
+        padding: 12px 30px;
+        background: #0062cc;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-save:hover {
+        background: #004a99;
+    }
+
+    .btn-cancel {
+        padding: 12px 30px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-cancel:hover {
+        background: #545b62;
+    }
+
+    .info-box {
+        background: #e7f1ff;
+        border-left: 4px solid #0062cc;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .info-box i {
+        color: #0062cc;
+        margin-right: 8px;
+    }
+
+    .info-box p {
+        margin: 0;
+        color: #004a99;
+        font-size: 0.9rem;
+    }
+
+    .verification-status {
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .verification-status.verified {
+        background: #d4edda;
+        border-color: #28a745;
+    }
+
+    .verification-status i {
+        font-size: 1.5rem;
+    }
+
+    .expertise-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .expertise-tag {
+        background: #e7f1ff;
+        color: #0062cc;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .expertise-tag button {
+        background: none;
+        border: none;
+        color: #0062cc;
+        cursor: pointer;
+        font-size: 0.9rem;
+        padding: 0;
+    }
+
+    .expertise-tag button:hover {
+        color: #004a99;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="settings-container">
+        <header class="welcome-header">
+            <div class="header-text">
+                <h1>Settings</h1>
+                <p>Manage your profile and account preferences</p>
+            </div>
+        </header>
+
+        <form method="POST" action="{{ url_for('alumni.settings') }}">
+            
+            <div class="settings-section">
+                <h2>Account Status</h2>
+                {% if current_user.is_verified %}
+                <div class="verification-status verified">
+                    <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                    <div>
+                        <strong>Your account is verified</strong>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: #155724;">
+                            You have full access to all alumni features.
+                        </p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="verification-status">
+                    <i class="fas fa-clock" style="color: #ffc107;"></i>
+                    <div>
+                        <strong>Verification Pending</strong>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: #856404;">
+                            Your account is awaiting admin verification. Some features are limited until verification is
+                            complete.
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            
+            <div class="settings-section">
+                <h2>Personal Information</h2>
+
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" value="{{ current_user.full_name }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="{{ current_user.email }}" disabled>
+                    <p class="form-hint">Email cannot be changed. Contact support if you need to update it.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="graduation_year">Graduation Year</label>
+                        <input type="text" id="graduation_year" name="graduation_year"
+                            value="{{ current_user.graduation_year }}" disabled>
+                        <p class="form-hint">Cannot be changed</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department"
+                            value="{{ current_user.department if current_user.department else '' }}" disabled>
+                        <p class="form-hint">Cannot be changed</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="settings-section">
+                <h2>Professional Information</h2>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company"
+                            value="{{ current_user.company if current_user.company else '' }}"
+                            placeholder="e.g., Google">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Position / Title</label>
+                        <input type="text" id="position" name="position"
+                            value="{{ current_user.position if current_user.position else '' }}"
+                            placeholder="e.g., Senior Software Engineer">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Professional Bio</label>
+                    <textarea id="bio" name="bio"
+                        placeholder="Share your professional journey, interests, and how you can help students...">{{ current_user.bio if current_user.bio else '' }}</textarea>
+                    <p class="form-hint">This will be visible to students on your profile.</p>
+                </div>
+            </div>
+
+            
+            <div class="settings-section">
+                <h2>Social Links</h2>
+
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn Profile URL</label>
+                    <input type="url" id="linkedin" name="linkedin"
+                        value="{{ current_user.linkedin if current_user.linkedin else '' }}"
+                        placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Personal Website / Portfolio</label>
+                    <input type="url" id="website" name="website"
+                        value="{{ current_user.website if current_user.website else '' }}"
+                        placeholder="https://yourwebsite.com">
+                </div>
+            </div>
+
+            
+            <div class="settings-section">
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel"
+                        onclick="window.location.href='{{ url_for('alumni.profile') }}'">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Verify Alumni</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="verify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="mentorship.html">Mentorship</a></li>
+                <li><a href="opportunities.html">Post Opportunities</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-content">
+                <h1>Verify Alumni</h1>
+                <p>Review and approve pending registration requests to secure the network.</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge warning">
+                    <span class="count">12</span>
+                    <span class="label">Pending</span>
+                </div>
+                <div class="stat-badge success">
+                    <span class="count">840</span>
+                    <span class="label">Verified</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tool Bar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search by name, ID, or batch...">
+            </div>
+            <div class="filters">
+                <button class="filter-tab active">Pending Requests</button>
+                <button class="filter-tab">Rejected</button>
+                <button class="filter-tab">All Users</button>
+            </div>
+        </div>
+
+        <!-- Verification Table -->
+        <div class="table-container">
+            <table class="verify-table">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Batch / Dept</th>
+                        <th>Student ID</th>
+                        <th>Proof</th>
+                        <th>Date Applied</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <!-- Row 1 -->
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" style="background-color: #e3f2fd; color: #0062cc;">RJ</div>
+                                <div>
+                                    <span class="name">Rahul Jones</span>
+                                    <span class="email">rahul.j@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="meta-cell">
+                                <span class="bold">2023</span>
+                                <span class="sub">Computer Science</span>
+                            </div>
+                        </td>
+                        <td>CS-23-404</td>
+                        <td><a href="#" class="link-proof"><i class="fas fa-paperclip"></i> Degree.pdf</a></td>
+                        <td>Oct 24, 2025</td>
+                        <td class="text-right">
+                            <button class="action-btn btn-reject" title="Reject"><i class="fas fa-times"></i></button>
+                            <button class="action-btn btn-approve" title="Approve"><i class="fas fa-check"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Row 2 -->
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" style="background-color: #f3e5f5; color: #7b1fa2;">SM</div>
+                                <div>
+                                    <span class="name">Sarah Miller</span>
+                                    <span class="email">s.miller@workmail.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="meta-cell">
+                                <span class="bold">2020</span>
+                                <span class="sub">Business Admin</span>
+                            </div>
+                        </td>
+                        <td>BA-20-112</td>
+                        <td><a href="#" class="link-proof"><i class="fab fa-linkedin"></i> LinkedIn Profile</a></td>
+                        <td>Oct 23, 2025</td>
+                        <td class="text-right">
+                            <button class="action-btn btn-reject" title="Reject"><i class="fas fa-times"></i></button>
+                            <button class="action-btn btn-approve" title="Approve"><i class="fas fa-check"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Row 3 (Restored) -->
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" style="background-color: #fff3e0; color: #e65100;">DK</div>
+                                <div>
+                                    <span class="name">David Kim</span>
+                                    <span class="email">david.kim99@gmail.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="meta-cell">
+                                <span class="bold">2018</span>
+                                <span class="sub">Electrical Eng.</span>
+                            </div>
+                        </td>
+                        <td>EE-18-055</td>
+                        <td><span class="missing-proof">Missing Document</span></td>
+                        <td>Oct 22, 2025</td>
+                        <td class="text-right">
+                            <button class="action-btn btn-reject" title="Reject"><i class="fas fa-times"></i></button>
+                            <button class="action-btn btn-email" title="Request Info"><i class="fas fa-envelope"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Row 4 -->
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" style="background-color: #e8f5e9; color: #1b5e20;">NP</div>
+                                <div>
+                                    <span class="name">Neha Patel</span>
+                                    <span class="email">neha.p@tech.io</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="meta-cell">
+                                <span class="bold">2024</span>
+                                <span class="sub">Data Science</span>
+                            </div>
+                        </td>
+                        <td>DS-24-009</td>
+                        <td><a href="#" class="link-proof"><i class="fas fa-image"></i> ID_Card.jpg</a></td>
+                        <

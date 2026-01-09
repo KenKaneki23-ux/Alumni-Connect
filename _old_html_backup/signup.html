@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Alumni Connect</h2>
+                <p>Create your account</p>
+            </div>
+
+            <!-- Info Note -->
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div class="info-text">
+                    <strong>Note:</strong> Enrollment numbers should be alphanumeric and 8-12 characters. Alumni profiles require admin verification before appearing in the directory.
+                </div>
+            </div>
+
+            <form action="student_dashboard.html"> <!-- Linking to dashboard for demo -->
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="e.g. john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter specific password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Enrollment Number</label>
+                    <input type="text" placeholder="e.g., 2021CS001" required>
+                    <small class="form-text">Your official college enrollment/roll number</small>
+                </div>
+
+                <div class="form-group">
+                    <label>I am a</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="student" checked> Student
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="alumni"> Alumni
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="role" value="admin"> Admin
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Academic Year</label>
+                    <input type="text" placeholder="e.g., 2024">
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">Sign Up</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

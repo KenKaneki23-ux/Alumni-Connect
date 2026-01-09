@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Messages - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="main-content" style="padding: 0; height: calc(100vh - 60px);">
+    <div class="chat-container">
+        
+        <div class="chat-sidebar">
+            <div class="chat-header">
+                <h2>Messages</h2>
+                <a href="{{ url_for('messages.compose') }}" class="new-chat-btn" title="New Message">
+                    <i class="fas fa-edit"></i>
+                </a>
+            </div>
+
+            <div class="conversation-list">
+                {% if conversations %}
+                {% for conv in conversations %}
+                <div class="conversation {% if active_conversation and conv.user.id == active_conversation.id %}active{% endif %}"
+                    onclick="window.location.href='{{ url_for('messages.conversation', user_id=conv.user.id) }}'">
+                    <div class="user-avatar"
+                        style="background: linear-gradient(135deg, {% if conv.user.role == 'student' %}#6f42c1{% elif conv.user.role == 'alumni' %}#0062cc{% else %}#28a745{% endif %} 0%, {% if conv.user.role == 'student' %}#9b59b6{% elif conv.user.role == 'alumni' %}#007bff{% else %}#20c997{% endif %} 100%);">
+                        {{ conv.user.full_name[0].upper() }}
+                    </div>
+                    <div class="conversation-info">
+                        <div class="top-row">
+                            <h4>{{ conv.user.full_name }}</h4>
+                            <span class="time">{{ conv.last_message.created_at.strftime('%b %d') }}</span>
+                        </div>
+                        <p class="preview">
+                            {% if conv.last_message.sender.id == current_user.id %}
+                            <i class="fas fa-check{% if conv.last_message.is_read %}-double{% endif %}"
+                                style="color: {% if conv.last_message.is_read %}#0062cc{% else %}#6c757d{% endif %}; font-size: 12px;"></i>
+                            {% endif %}
+                            {{ conv.last_message.content[:50] }}{% if conv.last_message.content|length > 50 %}...{%
+                            endif %}
+                        </p>
+                    </div>
+                    {% if conv.unread_count > 0 %}
+                    <div class="unread-badge">{{ conv.unread_count }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% else %}
+                <div style="padding: 40px 20px; text-align: center; color: #6c757d;">
+                    <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                    <p>No messages yet</p>
+                    <a href="{{ url_for('messages.compose') }}"
+                        style="color: #0062cc; text-decoration: none; font-weight: 500;">Start a conversation</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        
+        <div class="chat-main">
+            {% if active_conversation %}
+            
+            <div class="chat-main-header">
+                <div class="user-details">
+                    <div class="user-avatar"
+                        style="background: linear-gradient(135deg, {% if active_conversation.role == 'student' %}#6f42c1{% elif active_conversation.role == 'alumni' %}#0062cc{% else %}#28a745{% endif %} 0%, {% if active_conversation.role == 'student' %}#9b59b6{% elif active_conversation.role == 'alumni' %}#007bff{% else %}#20c997{% endif %} 100%);">
+                        {{ active_conversation.full_name[0].upper() }}
+                    </div>
+                    <div>
+                        <h3>{{ active_conversation.full_name }}</h3>
+                        <span class="status">{{ active_conversation.role.title() }}
+                            {% if active_conversation.role == 'student' and active_conversation.department %}
+                            - {{ active_conversation.department }}
+                            {% elif active_conversation.role == 'alumni' and active_conversation.company %}
+                            - {{ active_conversation.company }}
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="messages-area" id="messagesArea">
+                {% if messages %}
+                {% for msg in messages %}
+                <div class="message {% if msg.sender.id == current_user.id %}sent{% else %}received{% endif %}">
+                    <div class="msg-bubble">
+                        {{ msg.content }}
+                    </div>
+                    <span class="msg-time">
+                        {{ msg.created_at.strftime('%I:%M %p') }}
+                        {% if msg.sender.id == current_user.id %}
+                        <i class="fas fa-check{% if msg.is_read %}-double{% endif %}"
+                            style="color: {% if msg.is_read %}#0062cc{% else %}#ffffff{% endif %}; margin-left: 4px;"></i>
+                        {% endif %}
+                    </span>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #6c757d;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-comments" style="font-size: 48px; margin-bottom: 15px; opacity: 0.2;"></i>
+                        <p>No messages yet. Start the conversation!</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            
+            <div class="chat-input-area">
+                <form method="POST" action="{{ url_for('messages.send') }}" id="messageForm"
+                    style="display: flex; width: 100%; gap: 10px; align-items: center;">
+                    <input type="hidden" name="recipient_id" value="{{ active_conversation.id }}">
+                    <input type="text" name="content" id="messageInput" placeholder="Type a message..." required
+                        maxlength="5000" autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #6c757d;">
+                <div style="text-align: center;">
+                    <i class="fas fa-comments" style="font-size: 64px; margin-bottom: 20px; opacity: 0.2;"></i>
+                    <h3>Select a conversation</h3>
+                    <p>Choose a conversation from the list or start a new one</p>
+                    <a href="{{ url_for('messages.compose') }}"
+                        style="display: inline-block; margin-top: 15px; padding: 12px 24px; background: #0062cc; color: white; border-radius: 25px; text-decoration: none; font-weight: 500;">
+                        <i class="fas fa-plus"></i> New Message
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+<script>
+    // Auto-scroll to bottom of messages
+    const messagesArea = document.getElementById('messagesArea');
+    if (messagesArea) {
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
+
+    // Focus message input when page loads
+    const messageInput = document.getElementById('messageInput');
+    if (messageInput) {
+        messageInput.focus();
+    }
+
+    // Handle form submission
+    const messageForm = document.getElementById('messageForm');
+    if (messageForm) {
+        messageForm.addEventListener('submit', function (e) {
+            const input = document.getElementById('messageInput');
+            if (!input.value.trim()) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    }
+</script>
+{% endblock %}

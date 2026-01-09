@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Sent Messages - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="main-content" style="padding: 0;">
+    <div class="chat-container">
+        
+        <div class="chat-sidebar">
+            <div class="chat-header">
+                <h2>Messages</h2>
+                <div class="message-tabs" style="display: flex; gap: 10px; margin-top: 10px;">
+                    <a href="{{ url_for('messages.inbox') }}" class="tab-link"
+                        style="padding: 8px 12px; border-radius: 6px; text-decoration: none; color: #6c757d;">Inbox</a>
+                    <a href="{{ url_for('messages.sent') }}" class="tab-link active"
+                        style="padding: 8px 12px; border-radius: 6px; text-decoration: none; background: #e3f2fd; color: #0062cc;">Sent</a>
+                </div>
+            </div>
+
+            <div class="conversation-list">
+                {% if messages %}
+                {% for msg in messages %}
+                <div class="conversation"
+                    onclick="window.location.href='{{ url_for('messages.view', message_id=msg.id) }}'">
+                    <div class="user-avatar"
+                        style="background: linear-gradient(135deg, {% if msg.recipient.role == 'student' %}#6f42c1{% elif msg.recipient.role == 'alumni' %}#0062cc{% else %}#28a745{% endif %} 0%, {% if msg.recipient.role == 'student' %}#9b59b6{% elif msg.recipient.role == 'alumni' %}#007bff{% else %}#20c997{% endif %} 100%); color: white; font-size: 18px;">
+                        {{ msg.recipient.full_name[0].upper() }}
+                    </div>
+                    <div class="conversation-info">
+                        <div class="top-row">
+                            <h4>To: {{ msg.recipient.full_name }}</h4>
+                            <span class="time">{% if msg.created_at %}{{ msg.created_at.strftime('%b %d') }}{% endif
+                                %}</span>
+                        </div>
+                        <p class="preview">{{ msg.content[:50] }}{% if msg.content|length > 50 %}...{% endif %}</p>
+                    </div>
+                    {% if msg.is_read %}
+                    <i class="fas fa-check-double" style="color: #0062cc; font-size: 14px; align-self: center;"
+                        title="Read"></i>
+                    {% else %}
+                    <i class="fas fa-check" style="color: #6c757d; font-size: 14px; align-self: center;"
+                        title="Sent"></i>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% else %}
+                <div style="padding: 40px 20px; text-align: center; color: #6c757d;">
+                    <i class="fas fa-paper-plane" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                    <p>No sent messages yet</p>
+                    <a href="{{ url_for('messages.compose') }}"
+                        style="color: #0062cc; text-decoration: none; font-weight: 500;">Send your first message</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div style="padding: 15px; border-top: 1px solid #dee2e6;">
+                <a href="{{ url_for('messages.compose') }}" class="btn btn-primary"
+                    style="display: block; text-align: center; padding: 12px; background: #0062cc; color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">
+                    <i class="fas fa-plus"></i> New Message
+                </a>
+            </div>
+        </div>
+
+        
+        <div class="chat-main">
+            {% if messages %}
+            <div style="padding: 40px; text-align: center; color: #6c757d;">
+                <i class="fas fa-paper-plane" style="font-size: 64px; margin-bottom: 20px; opacity: 0.2;"></i>
+                <h3>Select a message to view</h3>
+                <p>Click on a message from the list to see details</p>
+            </div>
+            {% else %}
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #6c757d;">
+                <div style="text-align: center;">
+                    <i class="fas fa-paper-plane" style="font-size: 64px; margin-bottom: 20px; opacity: 0.2;"></i>
+                    <h3>No sent messages yet</h3>
+                    <p>Messages you send will appear here</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}

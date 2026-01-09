@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+
+{% block title %}My Job Postings - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/alumni_dashboard.css') }}">
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .filter-tab {
+        padding: 12px 24px;
+        background: none;
+        border: none;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #6c757d;
+        transition: all 0.2s;
+    }
+
+    .filter-tab:hover {
+        color: #0062cc;
+    }
+
+    .filter-tab.active {
+        color: #0062cc;
+        border-bottom-color: #0062cc;
+    }
+
+    .filter-tab .count {
+        background: #e9ecef;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        margin-left: 6px;
+    }
+
+    .filter-tab.active .count {
+        background: #0062cc;
+        color: white;
+    }
+
+    .jobs-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .job-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: box-shadow 0.2s;
+    }
+
+    .job-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .job-title-section h3 {
+        margin: 0 0 8px 0;
+        font-size: 1.3rem;
+        color: #212529;
+    }
+
+    .job-company {
+        color: #6c757d;
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+
+    .job-meta {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .job-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .job-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-closed {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .job-description {
+        margin: 15px 0;
+        color: #495057;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .job-stats {
+        display: flex;
+        gap: 20px;
+        padding: 15px 0;
+        border-top: 1px solid #e9ecef;
+        border-bottom: 1px solid #e9ecef;
+        margin: 15px 0;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #495057;
+        font-size: 0.9rem;
+    }
+
+    .stat-item i {
+        color: #0062cc;
+    }
+
+    .job-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-edit {
+        background: #0062cc;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #004a99;
+    }
+
+    .btn-toggle {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-toggle:hover {
+        background: #218838;
+    }
+
+    .btn-toggle.close {
+        background: #ffc107;
+        color: #212529;
+    }
+
+    .btn-toggle.close:hover {
+        background: #e0a800;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #c82333;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.3;
+    }
+
+    .empty-state h3 {
+        margin-bottom: 10px;
+        color: #495057;
+    }
+
+    .empty-state .btn-primary {
+        margin-top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1>My Job Postings</h1>
+            <p>Manage your job postings and track applicants</p>
+        </div>
+        <button class="btn-primary" onclick="window.location.href='{{ url_for('alumni.post_job') }}'">
+            <i class="fas fa-plus"></i> Post New Job
+        </button>
+    </div>
+
+    
+    <div class="filter-tabs">
+        <button class="filter-tab {% if status_filter == 'all' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.jobs', status='all') }}'">
+            All Jobs <span class="count">{{ active_count + closed_count }}</span>
+        </button>
+        <button class="filter-tab {% if status_filter == 'active' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.jobs', status='active') }}'">
+            Active <span class="count">{{ active_count }}</span>
+        </button>
+        <button class="filter-tab {% if status_filter == 'closed' %}active{% endif %}"
+            onclick="window.location.href='{{ url_for('alumni.jobs', status='closed') }}'">
+            Closed <span class="count">{{ closed_count }}</span>
+        </button>
+    </div>
+
+    
+    <div class="jobs-list">
+        {% if jobs %}
+        {% for job in jobs %}
+        <div class="job-card">
+            <div class="job-header">
+                <div class="job-title-section">
+                    <h3>{{ job.title }}</h3>
+                    <p class="job-company">{{ job.company }}</p>
+                    <div class="job-meta">
+                        <span class="job-meta-item">
+                            <i class="fas fa-briefcase"></i> {{ job.job_type.replace('-', ' ').title() }}
+                        </span>
+                        {% if job.location %}
+                        <span class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i> {{ job.location }}
+                        </span>
+                        {% endif %}
+                        {% if job.is_remote %}
+                        <span class="job-meta-item">
+                            <i class="fas fa-laptop-house"></i> Remote
+                        </span>
+                        {% endif %}
+                        <span class="job-meta-item">
+                            <i class="far fa-calendar"></i> Posted {{ job.created_at.strftime('%b %d, %Y') }}
+                        </span>
+                    </div>
+                </div>
+                <div class="job-status">
+                    <span class="status-badge {% if job.is_active %}status-active{% else %}status-closed{% endif %}">
+                        {% if job.is_active %}
+                        <i class="fas fa-check-circle"></i> Active
+                        {% else %}
+                        <i class="fas fa-times-circle"></i> Closed
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="job-description">
+                {{ job.description }}
+            </div>
+
+            <div class="job-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <strong>{{ job.applicants|length }}</strong> applicant{% if job.applicants|length != 1 %}s{% endif
+                    %}
+                </div>
+                {% if job.deadline %}
+                <div class="stat-item">
+                    <i class="far fa-clock"></i>
+                    Deadline: {{ job.deadline.strftime('%b %d, %Y') }}
+                </div>
+                {% endif %}
+                {% if job.salary_range %}
+                <div class="stat-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    {{ job.salary_range }}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="job-actions">
+                <button class="btn btn-edit"
+                    onclick="window.location.href='{{ url_for('alumni.edit_job', job_id=job.id) }}'">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+
+                <form method="POST" action="{{ url_for('alumni.toggle_job', job_id=job.id) }}" style="display: inline;">
+                    <button type="submit" class="btn btn-toggle {% if job.is_active %}close{% endif %}">
+                        {% if job.is_active %}
+                        <i class="fas fa-pause"></i> Close
+                        {% else %}
+                        <i class="fas fa-play"></i> Activate
+                        {% endif %}
+                    </button>
+                </form>
+
+                <form method="POST" action="{{ url_for('alumni.delete_job', job_id=job.id) }}" style="display: inline;"
+                    onsubmit="return confirm('Are you sure you want to delete this job posting? This action cannot be undone.');">
+                    <button type="submit" class="btn btn-delete">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-briefcase"></i>
+            <h3>No job postings yet</h3>
+            <p>
+                {% if status_filter == 'active' %}
+                You don't have any active job postings.
+                {% elif status_filter == 'closed' %}
+                You don't have any closed job postings.
+                {% else %}
+                Start by posting your first job opportunity to connect students with career opportunities.
+                {% endif %}
+            </p>
+            <button class="btn-primary" onclick="window.location.href='{{ url_for('alumni.post_job') }}'">
+                <i class="fas fa-plus"></i> Post Your First Job
+            </button>
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

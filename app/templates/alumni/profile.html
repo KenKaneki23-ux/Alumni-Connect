@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Alumni Connect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/alumni_dashboard.css') }}">
+<style>
+    .profile-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #0062cc 0%, #004a99 100%);
+        color: white;
+        border-radius: 10px;
+        padding: 40px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .profile-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transform: translate(30%, -30%);
+    }
+
+    .profile-info {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        background: white;
+        color: #0062cc;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        font-weight: 700;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .profile-details h1 {
+        margin: 0 0 10px 0;
+        font-size: 2rem;
+    }
+
+    .profile-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 15px;
+        font-size: 0.95rem;
+        opacity: 0.95;
+    }
+
+    .profile-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .stat-icon.blue {
+        background: #e7f1ff;
+        color: #0062cc;
+    }
+
+    .stat-icon.green {
+        background: #d4edda;
+        color: #28a745;
+    }
+
+    .stat-icon.orange {
+        background: #fff3cd;
+        color: #ffc107;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .info-section {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+    }
+
+    .info-section h2 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        color: #212529;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .info-item {
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .info-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #6c757d;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-size: 1rem;
+        color: #212529;
+    }
+
+    .bio-text {
+        color: #495057;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+
+    .verification-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #d4edda;
+        color: #155724;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .pending-badge {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        color: #495057;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .social-link:hover {
+        background: #e9ecef;
+        color: #0062cc;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="profile-container">
+        
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    {{ current_user.full_name[0].upper() }}{{ current_user.full_name.split()[1][0].upper() if
+                    current_user.full_name.split()|length > 1 else '' }}
+                </div>
+                <div class="profile-details">
+                    <h1>{{ current_user.full_name }}</h1>
+                    {% if current_user.position and current_user.company %}
+                    <p style="font-size: 1.1rem; margin-bottom: 5px;">
+                        {{ current_user.position }} at {{ current_user.company }}
+                    </p>
+                    {% endif %}
+                    <div class="profile-meta">
+                        <span class="profile-meta-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            Class of {{ current_user.graduation_year }}
+                        </span>
+                        {% if current_user.department %}
+                        <span class="profile-meta-item">
+                            <i class="fas fa-book"></i>
+                            {{ current_user.department }}
+                        </span>
+                        {% endif %}
+                        <span class="profile-meta-item">
+                            <i class="fas fa-envelope"></i>
+                            {{ current_user.email }}
+                        </span>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        {% if current_user.is_verified %}
+                        <span class="verification-badge">
+                            <i class="fas fa-check-circle"></i> Verified Alumni
+                        </span>
+                        {% else %}
+                        <span class="verification-badge pending-badge">
+                            <i class="fas fa-clock"></i> Pending Verification
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="stat-value">{{ jobs_posted }}</div>
+                <div class="stat-label">Jobs Posted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-value">{{ events_hosted }}</div>
+                <div class="stat-label">Events Hosted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <div class="stat-value">{{ mentees_count }}</div>
+                <div class="stat-label">Mentees</div>
+            </div>
+        </div>
+
+        
+        <div class="info-section">
+            <h2>Professional Information</h2>
+            <div class="info-grid">
+                {% if current_user.company %}
+                <div class="info-item">
+                    <div class="info-label">Company</div>
+                    <div class="info-value">{{ current_user.company }}</div>
+                </div>
+                {% endif %}
+
+                {% if current_user.position %}
+                <div class="info-item">
+                    <div class="info-label">Position</div>
+                    <div class="info-value">{{ current_user.position }}</div>
+                </div>
+                {% endif %}
+
+                <div class="info-item">
+                    <div class="info-label">Graduation Year</div>
+                    <div class="info-value">{{ current_user.graduation_year }}</div>
+                </div>
+
+                {% if current_user.department %}
+                <div class="info-item">
+                    <div class="info-label">Department</div>
+                    <div class="info-value">{{ current_user.department }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        
+        {% if current_user.bio %}
+        <div class="info-section">
+            <h2>About</h2>
+            <p class="bio-text">{{ current_user.bio }}</p>
+        </div>
+        {% endif %}
+
+        
+        {% if current_user.expertise %}
+        <div class="info-section">
+            <h2>Areas of Expertise</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                {% for skill in current_user.expertise %}
+                <span
+                    style="background: #e7f1ff; color: #0062cc; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem;">
+                    {{ skill }}
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        
+        {% if current_user.linkedin or current_user.website %}
+        <div class="info-section">
+            <h2>Connect</h2>
+            <div class="social-links">
+                {% if current_user.linkedin %}
+                <a href="{{ current_user.linkedin }}" target="_blank" class="social-link">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn Profile
+                </a>
+                {% endif %}
+                {% if current_user.website %}
+                <a href="{{ current_user.website }}" target="_blank" class="social-link">
+                    <i class="fas fa-globe"></i>
+                    Website
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        
+        <div class="actions">
+            <button class="btn-primary" onclick="window.location.href='{{ url_for('alumni.settings') }}'">
+                <i class="fas fa-edit"></i> Edit Profile
+            </button>
+        </div>
+    </div>
+</main>
+{% endblock %}

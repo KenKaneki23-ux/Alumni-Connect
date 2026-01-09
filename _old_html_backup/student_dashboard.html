@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar (Student View) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect <span class="student-badge">STUDENT</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="mentorship.html">Find Mentors</a></li> <!-- Renamed for clarity -->
+                <li><a href="opportunities.html">Jobs & Internships</a></li> <!-- Renamed for clarity -->
+                <li><a href="events.html">Events</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar student-avatar">S</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <!-- Welcome Header -->
+        <header class="welcome-header">
+            <div class="header-text">
+                <h1>Hello, Bharat! 👋</h1>
+                <p>Ready to launch your career? Connect with alumni and find your next opportunity.</p>
+            </div>
+            <!-- Profile Completion Widget -->
+            <div class="profile-strength">
+                <div class="strength-label">
+                    <span>Profile Strength</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+                <small><a href="#">Add your resume</a> to reach 100%</small>
+            </div>
+        </header>
+
+        <!-- Stats / Status Row -->
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-data">
+                    <h3>5</h3>
+                    <p>Active Applications</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-user-friends"></i></div>
+                <div class="stat-data">
+                    <h3>3</h3>
+                    <p>Connected Mentors</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+                <div class="stat-data">
+                    <h3>2</h3>
+                    <p>Upcoming Events</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Column: Applications & Mentors -->
+            <div class="main-column">
+                
+                <!-- Application Tracker -->
+                <section class="content-card">
+                    <div class="card-header-row">
+                        <h2>Your Applications</h2>
+                        <a href="opportunities.html" class="link-btn">Find More Jobs</a>
+                    </div>
+                    <div class="application-list">
+                        
+                        <!-- Item 1 -->
+                        <div class="app-item">
+                            <div class="company-icon google"><i class="fab fa-google"></i></div>
+                            <div class="app-info">
+                                <h4>Software Engineering Intern</h4>
+                                <span class="company">Google</span>
+                            </div>
+                            <div class="app-status interview">Interviewing</div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="app-item">
+                            <div class="company-icon amazon"><i class="fab fa-amazon"></i></div>
+                            <div class="app-info">
+                                <h4>Frontend Developer</h4>
+                                <span class="company">Amazon</span>
+                            </div>
+                            <div class="app-status pending">Application Sent</div>
+                        </div>
+
+                         <!-- Item 3 -->
+                         <div class="app-item">
+                            <div class="company-icon startup"><i class="fas fa-rocket"></i></div>
+                            <div class="app-info">
+                                <h4>UI/UX Designer</h4>
+                                <span class="company">TechFlow Startup</span>
+                            </div>
+                            <div class="app-status viewed">Viewed</div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- My Network (Messaging Logic) -->
+                <section class="content-card">
+                    <div class="card-header-row">
+                        <h2>My Mentors</h2>
+                        <a href="mentorship.html" class="link-btn">Find Alumni</a>
+                    </div>
+                    <div class="mentor-list">
+                        
+                        <!-- Connected Mentor (Can Message) -->
+                        <div class="mentor-row">
+                            <div class="mentor-profile">
+                                <div class="avatar-sm" style="background: #e3f2fd; color: #0062cc;">JS</div>
+                                <div>
+                                    <h4>Jessica Smith</h4>
+                                    <p>Product Manager @ TechGlobal</p>
+                                </div>
+                            </div>
+                            <button class="btn-message" onclick="window.location.href='messages.html'"><i class="far fa-comment-dots"></i> Message</button>
+                        </div>
+
+                        <!-- Connected Mentor (Can Message) -->
+                        <div class="mentor-row">
+                            <div class="mentor-profile">
+                                <div class="avatar-sm" style="background: #e8f5e9; color: #1b5e20;">AG</div>
+                                <div>
+                                    <h4>Dr. Alan Grant</h4>
+                                    <p>Professor & Researcher</p>
+                                </div>
+                            </div>
+                            <button class="btn-message" onclick="window.location.href='messages.html'"><i class="far fa-comment-dots"></i> Message</button>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Suggested (Connect First) -->
+                    <div class="suggestion-box">
+                        <h3>Suggested for you</h3>
+                        <div class="mentor-row">
+                            <div class="mentor-profile">
+                                <div class="avatar-sm" style="background: #fff3e0; color: #e65100;">DK</div>
+                                <div>
+                                    <h4>David Kim</h4>
+                                    <p>Software Engineer (Alumni '18)</p>
+                                </div>
+                            </div>
+                            <!-- Student can only Connect, not Message yet -->
+                            <button class="btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Right Column: Events & Updates -->
+            <aside class="side-column">
+                
+                <!-- Upcoming Schedule -->
+                <section class="content-card">
+                    <div class="card-header-row">
+                        <h2>My Schedule</h2>
+                    </div>
+                    <div class="event-mini-list">
+                        
+                        <div class="event-mini">
+                            <div class="date-box">
+                                <span class="d-day">15</span>
+                                <span class="d-month">OCT</span>
+                            </div>
+                            <div class="event-info">
+                                <h4>Future of AI in Tech</h4>
+                                <span class="time">10:00 AM &bull; Webinar</span>
+                            </div>
+                        </div>
+
+                        <div class="event-mini">
+                            <div class="date-box">
+                                <span class="d-day">05</span>
+                                <span class="d-month">NOV</span>
+                            </div>
+                            <div class="event-info">
+                                <h4>Resume Workshop</h4>
+                                <span class="time">2:00 PM &bull; Online</span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <button class="btn-block-outline" onclick="window.location.href='events.html'">Browse All Events</button>
+                </section>
+
+                <!-- New Job Alert -->
+                <div class="promo-card">
+                    <div class="promo-icon"><i class="fas fa-bell"></i></div>
+                    <h3>New Internship Alert!</h3>
+                    <p>3 new companies posted internships matching your profile in the last 24 hours.</p>
+                    <button class="btn-white" onclick="window.location.href='opportunities.html'">View Jobs</button>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

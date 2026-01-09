@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Connect - Opportunities</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="opportunities.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Alumni Connect
+            </div>
+            <ul class="nav-links">
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="mentorship.html">Mentorship</a></li>
+                <li><a href="#" class="active">Post Opportunities</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div class="header-content">
+                <h1>Career Opportunities</h1>
+                <p>Share jobs, internships, and projects with your alumni network.</p>
+            </div>
+        </header>
+
+        <div class="opp-layout">
+            
+            <!-- Left Column: Job Feed -->
+            <section class="feed-section">
+                
+                <!-- Search Bar -->
+                <div class="search-bar-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search opportunities...">
+                    <button class="filter-btn"><i class="fas fa-sliders-h"></i> Filter</button>
+                </div>
+
+                <!-- Job Card 1 -->
+                <div class="job-card">
+                    <div class="job-logo" style="background-color: #e8f0fe; color: #1a73e8;">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-header">
+                            <h3>Senior Software Engineer</h3>
+                            <span class="badge full-time">Full Time</span>
+                        </div>
+                        <p class="company-name">Google &bull; Mountain View, CA (Hybrid)</p>
+                        <p class="job-meta">Posted 2 days ago &bull; 15 Applicants</p>
+                    </div>
+                    <div class="job-action">
+                        <button class="btn-outline-sm">Save</button>
+                        <button class="btn-primary-sm">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="job-card">
+                    <div class="job-logo" style="background-color: #fce8e6; color: #d93025;">
+                        <i class="fab fa-airbnb"></i>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-header">
+                            <h3>Product Design Intern</h3>
+                            <span class="badge internship">Internship</span>
+                        </div>
+                        <p class="company-name">Airbnb &bull; Remote</p>
+                        <p class="job-meta">Posted 5 hours ago &bull; 42 Applicants</p>
+                    </div>
+                    <div class="job-action">
+                        <button class="btn-outline-sm">Save</button>
+                        <button class="btn-primary-sm">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="job-card">
+                    <div class="job-logo" style="background-color: #e6f4ea; color: #137333;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-header">
+                            <h3>Environmental Consultant</h3>
+                            <span class="badge contract">Contract</span>
+                        </div>
+                        <p class="company-name">GreenEarth Solutions &bull; London, UK</p>
+                        <p class="job-meta">Posted 1 week ago &bull; 8 Applicants</p>
+                    </div>
+                    <div class="job-action">
+                        <button class="btn-outline-sm">Save</button>
+                        <button class="btn-primary-sm">Apply Now</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Post Form -->
+            <aside class="sidebar-section">
+                <div class="post-card">
+                    <h3><i class="fas fa-edit"></i> Post an Opportunity</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" placeholder="e.g. Frontend Developer">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" placeholder="e.g. Tech Corp">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Type</label>
+                                <select>
+                                    <option>Full Time</option>
+                                    <option>Part Time</option>
+                                    <option>Internship</option>
+                                    <option>Remote</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" placeholder="City">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea rows="3" placeholder="Brief summary..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn-block">Post Opportunity</button>
+                    </form>
+                </div>
+
+                <div class="stats-card">
+                    <h4>Your Stats</h4>
+                    <div class="stat-row">
+                        <span>Active Posts</span>
+                        <strong>2</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Total Views</span>
+                        <strong>145</strong>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+</body>
+</html>

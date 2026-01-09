@@ -1,0 +1,270 @@
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+
+.header-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-badge {
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 90px;
+}
+
+.stat-badge.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.stat-badge.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.stat-badge .count {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-badge .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+
+.toolbar {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px 10px 0 0; 
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    outline: none;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-tab {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.filter-tab:hover {
+    color: var(--primary-blue);
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.filter-tab.active {
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+
+.table-container {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 10px 10px; 
+    overflow-x: auto;
+}
+
+.verify-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px; 
+}
+
+.verify-table thead {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.verify-table th {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.verify-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.verify-table tr:last-child td {
+    border-bottom: none;
+}
+
+.verify-table tr:hover {
+    background-color: #fcfcfc;
+}
+
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.user-cell .name {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.user-cell .email {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.meta-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-cell .bold {
+    font-weight: 600;
+}
+
+.meta-cell .sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.link-proof {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #e7f1ff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.link-proof:hover {
+    background-color: #dbe9ff;
+}
+
+.missing-proof {
+    color: #dc3545;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+
+.text-right {
+    text-align: right;
+}
+
+.action-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 5px;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+.btn-approve {
+    background-color: #d1e7dd;
+    color: #198754;
+}
+
+.btn-approve:hover {
+    background-color: #198754;
+    color: white;
+}
+
+.btn-reject {
+    background-color: #f8d7da;
+    color: #dc3545;
+}
+
+.btn-reject:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-email {
+    background-color: #e9ecef;
+    color: var(--text-dark);
+}
+
+.btn-email:hover {
+    background-color: #ced4da;
+}

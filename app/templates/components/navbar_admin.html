@@ -1,0 +1,109 @@
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> Alumni Connect <span class="admin-badge">ADMIN</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('admin.dashboard') }}" {% if request.endpoint=='admin.dashboard' %}class="active" {%
+                    endif %}>Dashboard</a></li>
+            <li><a href="{{ url_for('admin.dashboard') }}#users" {% if request.endpoint=='admin.events' %}class="active"
+                    {% endif %}>Manage Users</a></li>
+            <li><a href="{{ url_for('admin.dashboard') }}#verifications" {% if request.endpoint=='admin.jobs'
+                    %}class="active" {% endif %}>Verifications</a></li>
+            <li><a href="{{ url_for('admin.dashboard') }}" {% if request.endpoint=='admin.reports' %}class="active" {%
+                    endif %}>Reports</a></li>
+            <li><a href="{{ url_for('admin.dashboard') }}" {% if request.endpoint=='admin.settings' %}class="active" {%
+                    endif %}>Settings</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="admin-avatar" title="{{ current_user.full_name }}" onclick="toggleDropdown()">A</div>
+            <div class="dropdown-menu" id="profileDropdown">
+                <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .admin-badge {
+        background-color: #d93025;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 8px;
+    }
+
+    .admin-avatar {
+        width: 35px;
+        height: 35px;
+        background-color: #d93025;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+
+    /* Profile Dropdown Styles */
+    .user-profile {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        min-width: 180px;
+        overflow: hidden;
+        display: none;
+        z-index: 1000;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: #212529;
+        transition: background 0.2s;
+        font-size: 0.95rem;
+    }
+
+    .dropdown-menu a i {
+        margin-right: 10px;
+        width: 16px;
+        color: #6c757d;
+    }
+
+    .dropdown-menu a:hover {
+        background: #f8f9fa;
+    }
+</style>
+
+<script>
+    function toggleDropdown() {
+        const dropdown = document.getElementById('profileDropdown');
+        dropdown.classList.toggle('show');
+    }
+
+    // Close dropdown when clicking outside
+    window.addEventListener('click', function (e) {
+        if (!e.target.matches('.admin-avatar')) {
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+            }
+        }
+    });
+</script>

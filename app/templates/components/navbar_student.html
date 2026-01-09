@@ -1,0 +1,117 @@
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> Alumni Connect <span class="student-badge">STUDENT</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('student.dashboard') }}" {% if request.endpoint=='student.dashboard'
+                    %}class="active" {% endif %}>Dashboard</a></li>
+            <li><a href="{{ url_for('student.mentors') }}" {% if request.endpoint=='student.mentors' %}class="active" {%
+                    endif %}>Find Mentors</a></li>
+            <li><a href="{{ url_for('student.jobs') }}" {% if request.endpoint=='student.jobs' %}class="active" {% endif
+                    %}>Jobs & Internships</a>
+            </li>
+            <li><a href="{{ url_for('student.events') }}" {% if request.endpoint=='student.events' %}class="active" {%
+                    endif %}>Events</a></li>
+            <li><a href="{{ url_for('messages.inbox') }}" {% if request.endpoint and
+                    request.endpoint.startswith('messages') %}class="active" {% endif %}>Messages</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="avatar student-avatar" title="{{ current_user.full_name }}" onclick="toggleDropdown()">
+                {{ current_user.full_name[0].upper() }}
+            </div>
+            <div class="dropdown-menu" id="profileDropdown">
+                <a href="{{ url_for('student.profile') }}"><i class="fas fa-user"></i> Profile</a>
+                <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .student-badge {
+        background-color: #6f42c1;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 8px;
+    }
+
+    .student-avatar {
+        background-color: #6f42c1;
+    }
+
+    .badge {
+        background-color: #dc3545;
+        color: white;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 5px;
+        display: inline-block;
+        min-width: 18px;
+        text-align: center;
+    }
+
+    /* Profile Dropdown Styles */
+    .user-profile {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        min-width: 180px;
+        overflow: hidden;
+        display: none;
+        z-index: 1000;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: #212529;
+        transition: background 0.2s;
+        font-size: 0.95rem;
+    }
+
+    .dropdown-menu a i {
+        margin-right: 10px;
+        width: 16px;
+        color: #6c757d;
+    }
+
+    .dropdown-menu a:hover {
+        background: #f8f9fa;
+    }
+</style>
+
+<script>
+    function toggleDropdown() {
+        const dropdown = document.getElementById('profileDropdown');
+        dropdown.classList.toggle('show');
+    }
+
+    // Close dropdown when clicking outside
+    window.addEventListener('click', function (e) {
+        if (!e.target.matches('.avatar')) {
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+            }
+        }
+    });
+</script>

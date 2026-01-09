@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Jobs & Internships - Alumni Connect{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+        <header style="margin-bottom: 30px;">
+            <h1 style="font-size: 32px; margin-bottom: 10px;">Jobs & Internships</h1>
+            <p style="color: #6c757d;">Browse opportunities posted by alumni and companies</p>
+        </header>
+
+        {% if jobs %}
+        <div style="display: grid; gap: 20px;">
+            {% for job in jobs %}
+            <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <h3 style="font-size: 20px; margin-bottom: 10px; color: #212529;">{{ job.title }}</h3>
+                <p style="color: #0062cc; font-weight: 600; margin-bottom: 15px;">{{ job.company }}</p>
+
+                <div style="display: flex; gap: 20px; margin-bottom: 15px; flex-wrap: wrap;">
+                    {% if job.location %}
+                    <span style="color: #6c757d; font-size: 14px;">
+                        <i class="fas fa-map-marker-alt"></i> {{ job.location }}
+                    </span>
+                    {% endif %}
+                    {% if job.job_type %}
+                    <span style="color: #6c757d; font-size: 14px;">
+                        <i class="fas fa-briefcase"></i> {{ job.job_type }}
+                    </span>
+                    {% endif %}
+                    {% if job.salary_range %}
+                    <span style="color: #6c757d; font-size: 14px;">
+                        <i class="fas fa-dollar-sign"></i> {{ job.salary_range }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <p style="color: #495057; margin-bottom: 20px; line-height: 1.6;">{{ job.description[:200] }}{% if
+                    job.description|length > 200 %}...{% endif %}</p>
+
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <a href="#"
+                        style="display: inline-block; padding: 10px 24px; background: #0062cc; color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">
+                        Apply Now
+                    </a>
+                    <span style="color: #6c757d; font-size: 14px;">
+                        Posted {{ job.created_at.strftime('%b %d, %Y') }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 60px 20px;">
+            <i class="fas fa-briefcase" style="font-size: 64px; color: #dee2e6; margin-bottom: 20px;"></i>
+            <h3 style="color: #6c757d; margin-bottom: 10px;">No job postings yet</h3>
+            <p style="color: #adb5bd;">Check back later for new opportunities</p>
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}
